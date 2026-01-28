@@ -1,0 +1,58 @@
+{
+  "C_Se": {
+    "NAME": "Thénionis",
+    "FLAVOR": "One of the ancient sacred swords of the pole position, it is made of special talismans joined in a specific order and requires maintenance using CF896C.",
+    "DESCRIPTIONS": [
+      "For every #b3 #yAttack cards played, gain #b4 block and #b2 #ylose-memory at the start of the battle."
+    ]
+  },
+  "Crystal_Brooch": {
+    "NAME": "Crystal Brooch",
+    "FLAVOR": "The brooch that my sister gave to Chtholly also served as a witness to Cordelia's first memories with William.",
+    "DESCRIPTIONS": [
+      "The first time you get #ylose-memory each turn,gain [E] ."
+    ]
+  },
+  "Grimoire": {
+    "NAME": "Grimoire",
+    "FLAVOR": "A replica of a magical book left behind by humans from a certain period.",
+    "DESCRIPTIONS": [
+      "Upon pickup, #yTransform #b3 Magic cards, then #yUpgrade them.",
+      "Choose 3 cards for "
+    ]
+  },
+  "C_Plus": {
+    "NAME": "Thénionis(adjusted)",
+    "FLAVOR": "Thénionis adjusted by William.",
+    "DESCRIPTIONS": [
+      "For every #b2 #ySkill cards played, gain #b4 block and #b4 #ylose-memory at the start of the battle."
+    ]
+  },
+  "TinyHouse_New": {
+    "NAME": "Tiny House",
+    "FLAVOR": "\"A near perfect implementation of miniaturization. My finest work to date, but still not adequate.\" - The Architect",
+    "DESCRIPTIONS": [
+      "Upon pickup, obtain #b1 potion. NL Gain #b",
+      " #yGold. NL Raise your Max HP by #b",
+      ". Remove #b1 cards from your deck. NL Obtain #b1 card. NL Upgrade #b1 random card.",
+      "Tiny House!",
+      "Choose 1 Cards to Remove."
+    ]
+  },
+  "GreyHat": {
+    "NAME": "Grey Hat",
+    "FLAVOR": "\"Adorned with the gift from my beloved, inner peace prevails. Despite the fierce wrath of the tiger, fear of evil does not linger.\" - Chtholly",
+    "DESCRIPTIONS": [
+      "Gain that many #yblock when healing HP in battle."
+    ]
+  },
+  "Tailsman_Yellow": {
+    "NAME": "Test",
+    "FLAVOR": "Test",
+    "DESCRIPTIONS": [
+      "TEST",
+      "TEST",
+      "TEST"
+    ]
+  }
+}

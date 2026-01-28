@@ -8,20 +8,18 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.localization.LocalizedStrings;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
-import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndObtainEffect;
 import util.Cht_Helper;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 
 public class Grimoire extends CustomRelic {
     public static final String ID = "Grimoire";
-    private static final String IMG = "img/relics_Seles/Grimoire.png";
-    private static final String IMG_OTL = "img/relics_Seles/outline/Grimoire.png";
+    private static final String IMG = "img/relics_Chtholly/Grimoire.png";
+    private static final String IMG_OTL = "img/relics_Chtholly/outline/Grimoire.png";
     private boolean cardsSelected = true;
 
-    private static final int NUM = 2;
+    private static final int NUM = 3;
 
     //调用父类的构造方法，传参为super(遗物ID,遗物全图，遗物白底图，遗物稀有度，获得遗物时的音效)
     public Grimoire() {
@@ -68,16 +66,16 @@ public class Grimoire extends CustomRelic {
     }
 
     public void giveCards(ArrayList<AbstractCard> group) {
+        ArrayList<AbstractCard> noRepeatCards = new ArrayList<>(Cht_Helper.getTrueCards(Cht_Helper.CardType.MAGIC));
         this.cardsSelected = true;
         float displayCount = 0.0F;
-        Iterator<AbstractCard> i = group.iterator();
-
-        while(i.hasNext()) {
-            AbstractCard card = (AbstractCard)i.next();
+        int cardCount = 0;
+        for (AbstractCard card : group) {
             card.untip();
             card.unhover();
             AbstractDungeon.player.masterDeck.removeCard(card);
-            AbstractDungeon.transformedCard = Cht_Helper.getMagicCard().makeCopy();
+            AbstractDungeon.transformedCard = noRepeatCards.get(cardCount);
+            cardCount++;
             if (AbstractDungeon.transformedCard.canUpgrade()) {
                 AbstractDungeon.transformedCard.upgrade();
             }
@@ -93,6 +91,6 @@ public class Grimoire extends CustomRelic {
 
     @Override
     public AbstractRelic makeCopy() {
-        return (AbstractRelic)new Grimoire();
+        return new Grimoire();
     }
 }

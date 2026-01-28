@@ -1,8 +1,6 @@
 package power;
 
-import characters.seles;
-import com.badlogic.gdx.math.MathUtils;
-import com.esotericsoftware.spine.AnimationState;
+import characters.chtholly;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
@@ -35,7 +33,7 @@ public class Lose_Memory_Power extends AbstractPower {
         this.amount = amount;
         this.updateDescription();
         this.loadRegion("mantra");
-        this.type = PowerType.DEBUFF;
+        this.type = PowerType.BUFF;
         GameActionManager var10000 = AbstractDungeon.actionManager;
         var10000.mantraGained += amount;
     }
@@ -65,7 +63,7 @@ public class Lose_Memory_Power extends AbstractPower {
             //判断每次获取失忆时获取格挡
             else if (this.owner.getPower("Unforgettable") != null && stackAmount > 0) {
                 this.owner.getPower("Unforgettable").flash();
-                this.addToBot(new GainBlockAction(this.owner, 4 * this.owner.getPower("Unforgettable").amount, Settings.FAST_MODE));
+                this.addToBot(new GainBlockAction(this.owner, this.owner.getPower("Unforgettable").amount, Settings.FAST_MODE));
                 this.amount += stackAmount;
                 if (stackAmount > 0 && !this.flag && AbstractDungeon.player.hasRelic("Crystal_Brooch")) {
                     this.flag = true;
@@ -89,17 +87,17 @@ public class Lose_Memory_Power extends AbstractPower {
         }
         amount_N += stackAmount;
         if ((this.amount >= 0 && this.amount < 5) || AbstractDungeon.player.getPower("Lose_Memory") == null) {
-            AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND);
+            AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND);
         }
         if (this.amount == 5) {
-            AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND_Mid);
+            AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND_Mid);
         }
         if (this.amount > 5 && this.amount < 10) {
-            AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND_Mid);
+            AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND_Mid);
             addToBot((AbstractGameAction) new ApplyPowerAction((AbstractCreature) this.owner, (AbstractCreature) this.owner, new StrengthPower((AbstractCreature) this.owner, count), count));
         }
         if (this.amount >= 10) {
-            AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND_End);
+            AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND_End);
             addToBot((AbstractGameAction) new VFXAction((AbstractGameEffect) new LightningEffect(this.owner.hb.cX, this.owner.hb.cY)));
             //addToBot((AbstractGameAction) new LoseHPAction(this.owner, this.owner, 99999));
             addToBot((AbstractGameAction) new ApplyPowerAction((AbstractCreature) this.owner, (AbstractCreature) this.owner, (AbstractPower) new EndTurnDeathPower_New((AbstractCreature) this.owner)));
@@ -110,12 +108,12 @@ public class Lose_Memory_Power extends AbstractPower {
             }
             if (this.amount < 0) {
                 this.addToTop(new RemoveSpecificPowerAction(this.owner, this.owner, "Lose_Memory"));
-                AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND);
+                AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND);
             }
         }
         if (this.amount <= 0) {
             this.addToTop(new RemoveSpecificPowerAction(this.owner, this.owner, "Lose_Memory"));
-            AbstractDungeon.player.img = ImageMaster.loadImage(seles.SELES_STAND);
+            AbstractDungeon.player.img = ImageMaster.loadImage(chtholly.SELES_STAND);
         }
     }
 

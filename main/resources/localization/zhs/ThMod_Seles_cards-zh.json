@@ -1,17 +1,17 @@
 {
-  "Strike_Seles": {
+  "Strike_Chtholly": {
     "NAME": "打击",
     "DESCRIPTION": "造成 !D! 点伤害。"
   },
-  "Defend_Seles": {
+  "Defend_Chtholly": {
     "NAME": "防御",
     "DESCRIPTION": "获得 !B! 点 格挡 。"
   },
-  "SavePower": {
+  "SavePower_Cht": {
     "NAME": "专注",
     "DESCRIPTION": " 保留 。 NL 你的下一张攻击牌造成 !M! 点额外伤害。"
   },
-  "Printf": {
+  "Printf_Cht": {
     "NAME": "以身作则",
     "DESCRIPTION": " 对所有敌人造成 !D! 点伤害。 NL 将一张 *专注 加入手牌 。"
   },
@@ -87,8 +87,8 @@
   },
   "Magic_Block": {
     "NAME": "魔力屏障",
-    "DESCRIPTION": " 获得 !B! 点 格挡 。 NL 获得 3 层 失忆 。 NL 获得 !M! 层 人工制品 。",
-    "UPGRADE_DESCRIPTION": " 获得 !B! 点 格挡 。 NL 获得 3 层 失忆 。 NL 获得 !M! 层 人工制品 。"
+    "DESCRIPTION": "获得 !B! 点 格挡 NL  !M! 次。 NL 抽牌堆每有一张\"魔力系列\"牌, 格挡次数额外增加 1 。 NL  魔力冲击 ",
+    "UPGRADE_DESCRIPTION": "获得 !B! 点 格挡 NL  !M! 次。 NL 抽牌堆每有一张\"魔力系列\"牌, 格挡次数额外增加 1 。 NL  魔力冲击 "
   },
   "Scarborough_Fair": {
     "NAME": "斯卡布罗集市",
@@ -107,8 +107,8 @@
   },
   "Rosemary_N": {
     "NAME": "迷迭香",
-    "DESCRIPTION": " 失去 !M! 层 失忆 。 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " 失去 !M! 层 失忆 。 NL 消耗 "
+    "DESCRIPTION": " 失去 !M! 层 失忆 。 NL 随机 发掘 一张牌。 NL 消耗 ",
+    "UPGRADE_DESCRIPTION": " 失去 !M! 层 失忆 。 NL 随机 发掘 一张牌。 NL 消耗 "
   },
   "Thyme_N": {
     "NAME": "百里香",
@@ -180,8 +180,8 @@
   },
   "Magic_Tap": {
     "NAME": "魔力打击",
-    "DESCRIPTION": "造成 !D! 点伤害, 获得 !M! 层 失忆 ",
-    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害, 获得 !M! 层 失忆 "
+    "DESCRIPTION": "造成 !D! 点伤害, 获得 !M! 层 失忆 。  NL  轮回 ",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害, 获得 !M! 层 失忆 。NL  轮回 "
   },
   "Relive_N": {
     "NAME": "涅槃重生",
@@ -280,8 +280,8 @@
   },
   "Magic_Increase": {
     "NAME": "魔力增幅",
-    "DESCRIPTION": "你打出的\"魔力系列\"牌会打出两次",
-    "UPGRADE_DESCRIPTION": "你打出的\"魔力系列\"牌会打出两次"
+    "DESCRIPTION": "每回合打出的第一张\"魔力系列\"牌会打出两次",
+    "UPGRADE_DESCRIPTION": "每回合打出的前两张\"魔力系列\"牌会打出两次"
   },
   "Magic_Illusion": {
     "NAME": "魔力锋芒",
@@ -295,8 +295,8 @@
   },
   "Magic_Avoid": {
     "NAME": "魔力极速",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 抽 !M! 张 牌 NL 获得 2 层 失忆 ",
-    "UPGRADE_DESCRIPTION": "获得 !B! 点 格挡 。 NL 抽 !M! 张 牌 NL 获得 2 层 失忆 "
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 抽 !M! 张 牌 NL 获得 2 层 失忆 。 NL  轮回 ",
+    "UPGRADE_DESCRIPTION": "获得 !B! 点 格挡 。 NL 抽 !M! 张 牌 NL 获得 2 层 失忆 。 NL  轮回 "
   },
   "Magic_Fire": {
     "NAME": "魔力燃尽",
@@ -304,8 +304,8 @@
   },
   "Emergency_Cooking": {
     "NAME": "紧急烹饪",
-    "DESCRIPTION": "获得 [E] 。 NL 回复 !M! 点生命 NL  消耗",
-    "UPGRADE_DESCRIPTION": "获得 [E] 。 NL 回复 !M! 点生命 NL  消耗"
+    "DESCRIPTION": "获得 [E] 。 NL 回复 !M! 点生命 NL  消耗 ",
+    "UPGRADE_DESCRIPTION": "获得 [E] 。 NL 回复 !M! 点生命 NL  消耗 "
   },
   "Magic_Focus": {
     "NAME": "魔力专注",
@@ -344,8 +344,8 @@
   },
   "Magic_Hash": {
     "NAME": "魔力骤然",
-    "DESCRIPTION": "造成 !D! 点伤害 !M! 次。 NL 给予 1 层 易伤 ",
-    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害 !M! 次。 NL 给予 2 层 易伤 "
+    "DESCRIPTION": "造成 !D! 点伤害 2 次。 NL 给予 !M! 层 易伤 ",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害 2 次。 NL 给予 !M! 层 易伤 "
   },
   "Magic_Chain": {
     "NAME": "魔力连锁",
@@ -374,8 +374,8 @@
   },
   "Probe_N": {
     "NAME": "试探",
-    "DESCRIPTION": " 造成 !D! 点伤害。 NL 选择两张牌 保留 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害。 NL 选择两张牌 保留 "
+    "DESCRIPTION": " 造成 !D! 点伤害。 NL 选择一张牌 保留 一回合",
+    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害。 NL 选择一张牌 保留 一回合"
   },
   "Magic_Draw": {
     "NAME": "魔力汲取",

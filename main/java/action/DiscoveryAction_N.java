@@ -7,25 +7,19 @@ package action;
 
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.CardGroup;
-import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.characters.Ironclad;
 import com.megacrit.cardcrawl.core.Settings;
-import com.megacrit.cardcrawl.daily.mods.RedCards;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.screens.CardRewardScreen;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToDiscardEffect;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToHandEffect;
 import util.Cht_Helper;
-
-import javax.smartcardio.Card;
-import java.util.ArrayList;
+import java.util.*;
 
 public class DiscoveryAction_N extends AbstractGameAction {
     private boolean retrieveCard = false;
-    public int type;
+    public Cht_Helper.CardType type;
 
-    public DiscoveryAction_N(int amount, int type) {
+    public DiscoveryAction_N(int amount, Cht_Helper.CardType type) {
         this.actionType = ActionType.CARD_MANIPULATION;
         this.duration = Settings.ACTION_DUR_FAST;
         this.amount = amount;
@@ -33,18 +27,7 @@ public class DiscoveryAction_N extends AbstractGameAction {
     }
 
     public void update() {
-        ArrayList<AbstractCard> generatedCards;
-        if (type == 0) {
-            generatedCards = getMagicCard();
-        } else if (type == 1) {
-            generatedCards = getRedCard();
-        } else if (type == 2) {
-            generatedCards = getGreenCard();
-        } else if (type == 3) {
-            generatedCards = getBlueCard();
-        } else {
-            generatedCards = getPurpleCard();
-        }
+        ArrayList<AbstractCard> generatedCards =  Cht_Helper.getTrueCards(this.type);;
         if (this.duration == Settings.ACTION_DUR_FAST) {
             AbstractDungeon.cardRewardScreen.customCombatOpen(generatedCards, CardRewardScreen.TEXT[1], true);
             this.tickDuration();
@@ -89,70 +72,5 @@ public class DiscoveryAction_N extends AbstractGameAction {
 
             this.tickDuration();
         }
-    }
-
-    private ArrayList<AbstractCard> getMagicCard() {
-        ArrayList<AbstractCard> generatedCards = new ArrayList<>();
-        int count = 0;
-        while (count < 3) {
-            AbstractCard c = Cht_Helper.getMagicCard();
-            if (!generatedCards.contains(c)) {
-                generatedCards.add(c);
-                count++;
-            }
-        }
-        return generatedCards;
-    }
-
-    private ArrayList<AbstractCard> getRedCard() {
-        ArrayList<AbstractCard> generatedCards = new ArrayList<>();
-        int count = 0;
-        while (count < 3) {
-            AbstractCard c = Cht_Helper.getRedCard();
-            if (!generatedCards.contains(c)) {
-                generatedCards.add(c);
-                count++;
-            }
-        }
-        return generatedCards;
-    }
-
-    private ArrayList<AbstractCard> getPurpleCard() {
-        ArrayList<AbstractCard> generatedCards = new ArrayList<>();
-        int count = 0;
-        while (count < 3) {
-            AbstractCard c = Cht_Helper.getPurpleCard();
-            if (!generatedCards.contains(c)) {
-                generatedCards.add(c);
-                count++;
-            }
-        }
-        return generatedCards;
-    }
-
-    private ArrayList<AbstractCard> getBlueCard() {
-        ArrayList<AbstractCard> generatedCards = new ArrayList<>();
-        int count = 0;
-        while (count < 3) {
-            AbstractCard c = Cht_Helper.getBlueCard();
-            if (!generatedCards.contains(c)) {
-                generatedCards.add(c);
-                count++;
-            }
-        }
-        return generatedCards;
-    }
-
-    private ArrayList<AbstractCard> getGreenCard() {
-        ArrayList<AbstractCard> generatedCards = new ArrayList<>();
-        int count = 0;
-        while (count < 3) {
-            AbstractCard c = Cht_Helper.getGreenCard();
-            if (!generatedCards.contains(c)) {
-                generatedCards.add(c);
-                count++;
-            }
-        }
-        return generatedCards;
     }
 }

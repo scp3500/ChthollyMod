@@ -1,5 +1,7 @@
 package power;
 
+import com.badlogic.gdx.graphics.Color;
+import com.evacipated.cardcrawl.mod.stslib.powers.interfaces.HealthBarRenderPower;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.megacrit.cardcrawl.actions.common.LoseHPAction;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
@@ -10,7 +12,7 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.vfx.combat.LightningEffect;
 
-public class EndTurnDeathPower_New extends AbstractPower {
+public class EndTurnDeathPower_New extends AbstractPower{
     public static final String POWER_ID = "EndTurnDeathPower_New";
     private static final PowerStrings powerStrings;
 
@@ -28,10 +30,10 @@ public class EndTurnDeathPower_New extends AbstractPower {
     }
 
     public void atStartOfTurn() {
-        float HP = AbstractDungeon.player.currentHealth * 0.3F;
+        float HP = AbstractDungeon.player.currentHealth * 0.5F;
         this.flash();
         this.addToBot(new VFXAction(new LightningEffect(this.owner.hb.cX, this.owner.hb.cY)));
-        if (this.owner.getPower("The_Happiest") != null && this.owner.currentHealth <= 30) {
+        if (this.owner.getPower("The_Happiest") != null && this.owner.currentHealth <= HP) {
             this.addToBot(new LoseHPAction(this.owner, this.owner, 0));
         } else {
             this.addToBot(new LoseHPAction(this.owner, this.owner, (int) HP));

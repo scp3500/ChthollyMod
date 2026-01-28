@@ -1,12 +1,5 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 package power;
 
-import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.ReducePowerAction;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -17,12 +10,15 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
+import java.lang.reflect.Field;
+
 public class The_Happiest_Power extends AbstractPower {
     public static final String POWER_ID = "The_Happiest";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
     public static int count;
+
     public The_Happiest_Power(AbstractCreature owner, int turns) {
         this.name = NAME;
         this.ID = "The_Happiest";
@@ -38,8 +34,34 @@ public class The_Happiest_Power extends AbstractPower {
     }
 
     public float atDamageFinalReceive(float damage, DamageInfo.DamageType type) {
-        if (damage >= this.owner.currentHealth) {
-            damage = 0;
+        damage = changeDamageToZero(damage);
+        return damage;
+    }
+
+    public float atDamageReceive(float damage, DamageInfo.DamageType damageType) {
+        damage = changeDamageToZero(damage);
+        return damage;
+    }
+
+    private float changeDamageToZero(float damage) {
+        for (AbstractMonster monster : (AbstractDungeon.getMonsters()).monsters) {
+            if (damage >= this.owner.currentHealth) {
+                damage = 0;
+            }
+            if (!monster.isDeadOrEscaped() && !monster.halfDead && monster.getIntentBaseDmg() > 0) {
+
+                Field intentMultiAmtField;
+                try {
+                    intentMultiAmtField = AbstractMonster.class.getDeclaredField("intentMultiAmt");
+                    intentMultiAmtField.setAccessible(true);
+                    int intentMultiAmt = intentMultiAmtField.getInt(monster);
+                    if (damage * (intentMultiAmt + 1) >= this.owner.currentHealth) {
+                        damage = 0;
+                    }
+                } catch (NoSuchFieldException | IllegalAccessException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         }
         return damage;
     }

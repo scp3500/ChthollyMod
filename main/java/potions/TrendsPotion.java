@@ -32,10 +32,19 @@ public class TrendsPotion extends AbstractPotion{
         this.tips.clear();
         this.tips.add(new PowerTip(this.name, this.description));
     }
+
+    public void initializeData() {
+        if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
+            this.description = potionStrings.DESCRIPTIONS[1];
+        }
+        this.tips.clear();
+        this.tips.add(new PowerTip(this.name, this.description));
+    }
+
     @Override
     public void use(AbstractCreature abstractCreature) {
         InputHelper.moveCursorToNeutralPosition();
-        ArrayList<AbstractCard> stanceChoices = new ArrayList();
+        ArrayList<AbstractCard> stanceChoices = new ArrayList<>();
         stanceChoices.add(new Get_Memory());
         stanceChoices.add(new Lose_Memory());
         this.addToBot(new ChooseOneAction(stanceChoices));

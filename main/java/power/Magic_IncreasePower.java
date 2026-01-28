@@ -22,22 +22,32 @@ public class Magic_IncreasePower extends AbstractPower {
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
+    private int cardsDoubledThisTurn = 0;
 
-    public Magic_IncreasePower(AbstractCreature owner) {
+    public Magic_IncreasePower(AbstractCreature owner, int amount) {
         this.name = NAME;
         this.ID = "Magic_Increase";
         this.owner = owner;
-        this.amount = -1;
+        this.amount = amount;
         this.updateDescription();
         this.loadRegion("echo");
     }
 
     public void updateDescription() {
+        if (this.amount == 1) {
             this.description = DESCRIPTIONS[0];
+        } else {
+            this.description = DESCRIPTIONS[1] + this.amount + DESCRIPTIONS[2];
+        }
+    }
+
+    public void atStartOfTurn() {
+        this.cardsDoubledThisTurn = 0;
     }
 
     public void onUseCard(AbstractCard card, UseCardAction action) {
-        if (!card.purgeOnUse && card.hasTag(CardTagEnum.Magic)){
+        if (!card.purgeOnUse && card.hasTag(CardTagEnum.Magic) && AbstractDungeon.actionManager.cardsPlayedThisTurn.size() - this.cardsDoubledThisTurn <= this.amount){
+            ++this.cardsDoubledThisTurn;
             this.flash();
             AbstractMonster m = null;
             if (action.target != null) {

@@ -1,5 +1,6 @@
 package potions;
 
+import basemod.BaseMod;
 import com.megacrit.cardcrawl.actions.utility.WaitAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.AbstractCreature;
@@ -7,7 +8,9 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.events.shrines.WeMeetAgain;
+import com.megacrit.cardcrawl.helpers.GameDictionary;
 import com.megacrit.cardcrawl.helpers.PowerTip;
+import com.megacrit.cardcrawl.helpers.TipHelper;
 import com.megacrit.cardcrawl.localization.PotionStrings;
 import com.megacrit.cardcrawl.potions.AbstractPotion;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
@@ -35,6 +38,7 @@ public class PracticePotion extends AbstractPotion {
         this.tips.clear();
         this.tips.add(new PowerTip(this.name, this.description));
     }
+
     @Override
     public void use(AbstractCreature abstractCreature) {
         if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
@@ -46,26 +50,32 @@ public class PracticePotion extends AbstractPotion {
 
     private void upgradeCard(int amount) {
         for (int i = 0; i < amount; i++) {
-            ArrayList<AbstractCard> possibleCards = new ArrayList();
-            Iterator var2 = AbstractDungeon.player.masterDeck.group.iterator();
+            ArrayList<AbstractCard> possibleCards = new ArrayList<>();
 
-            while(var2.hasNext()) {
-                AbstractCard c = (AbstractCard)var2.next();
+            for (AbstractCard c : AbstractDungeon.player.masterDeck.group) {
                 if (c.canUpgrade()) {
                     possibleCards.add(c);
                 }
             }
             if (!possibleCards.isEmpty()) {
-                this.theCard = (AbstractCard)possibleCards.get(AbstractDungeon.miscRng.random(0, possibleCards.size() - 1));
+                this.theCard = possibleCards.get(AbstractDungeon.miscRng.random(0, possibleCards.size() - 1));
                 this.theCard.upgrade();
                 AbstractDungeon.player.bottledCardUpgradeCheck(this.theCard);
             }
             if (this.theCard != null) {
-                AbstractDungeon.effectsQueue.add(new UpgradeShineEffect((float) Settings.WIDTH / 2.0F, (float)Settings.HEIGHT / 2.0F));
+                AbstractDungeon.effectsQueue.add(new UpgradeShineEffect((float) Settings.WIDTH / 2.0F, (float) Settings.HEIGHT / 2.0F));
                 AbstractDungeon.topLevelEffectsQueue.add(new ShowCardBrieflyEffect(this.theCard.makeStatEquivalentCopy()));
                 this.addToTop(new WaitAction(Settings.ACTION_DUR_MED));
             }
         }
+    }
+
+    public void initializeData() {
+        if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
+            this.description = potionStrings.DESCRIPTIONS[1];
+        }
+        this.tips.clear();
+        this.tips.add(new PowerTip(this.name, this.description));
     }
 
     public boolean canUse() {
@@ -85,6 +95,7 @@ public class PracticePotion extends AbstractPotion {
     public AbstractPotion makeCopy() {
         return new PracticePotion();
     }
+
     static {
         potionStrings = CardCrawlGame.languagePack.getPotionString("PracticePotion");
         NAME = potionStrings.NAME;

@@ -8,8 +8,8 @@ import com.megacrit.cardcrawl.relics.AbstractRelic;
 
 public class Crystal_Brooch extends CustomRelic {
     public static final String ID = "Crystal_Brooch";
-    private static final String IMG = "img/relics_Seles/Crystal_Brooch.png";
-    private static final String IMG_OTL = "img/relics_Seles/outline/Crystal_Brooch.png";
+    private static final String IMG = "img/relics_Chtholly/Crystal_Brooch.png";
+    private static final String IMG_OTL = "img/relics_Chtholly/outline/Crystal_Brooch.png";
 
     //调用父类的构造方法，传参为super(遗物ID,遗物全图，遗物白底图，遗物稀有度，获得遗物时的音效)
     public Crystal_Brooch() {

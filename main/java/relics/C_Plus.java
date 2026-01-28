@@ -20,8 +20,8 @@ import power.Lose_Memory_Power;
  */
 public class C_Plus extends CustomRelic {
     public static final String ID = "C_Plus";
-    private static final String IMG = "img/relics_Seles/C_Plus.png";
-    private static final String IMG_OTL = "img/relics_Seles/outline/C_Plus.png";
+    private static final String IMG = "img/relics_Chtholly/C_Plus.png";
+    private static final String IMG_OTL = "img/relics_Chtholly/outline/C_Plus.png";
 
     //调用父类的构造方法，传参为super(遗物ID,遗物全图，遗物白底图，遗物稀有度，获得遗物时的音效)
     public C_Plus() {
@@ -29,7 +29,7 @@ public class C_Plus extends CustomRelic {
     }
 
     public void obtain() {
-        if (AbstractDungeon.player.hasRelic("cLanguageProgramBegin")) {
+        if (AbstractDungeon.player.hasRelic("C_Se")) {
             this.instantObtain(AbstractDungeon.player, 0, false);
         } else {
             super.obtain();
@@ -54,7 +54,7 @@ public class C_Plus extends CustomRelic {
                 this.counter = 0;
                 flash();
                 AbstractDungeon.actionManager.addToBottom((AbstractGameAction)new RelicAboveCreatureAction((AbstractCreature)AbstractDungeon.player, (AbstractRelic)this));
-                AbstractDungeon.actionManager.addToBottom((AbstractGameAction)new GainBlockAction((AbstractCreature)AbstractDungeon.player, (AbstractCreature)AbstractDungeon.player, 3));
+                AbstractDungeon.actionManager.addToBottom((AbstractGameAction)new GainBlockAction((AbstractCreature)AbstractDungeon.player, (AbstractCreature)AbstractDungeon.player, 4));
             }
         }
     }

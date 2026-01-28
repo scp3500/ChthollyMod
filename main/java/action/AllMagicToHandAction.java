@@ -15,7 +15,7 @@ import patches_cht.CardTagEnum;
 import java.util.Iterator;
 
 public class AllMagicToHandAction extends AbstractGameAction {
-    private AbstractPlayer p;
+    private final AbstractPlayer p;
 
     public AllMagicToHandAction() {
         this.p = AbstractDungeon.player;
@@ -25,7 +25,7 @@ public class AllMagicToHandAction extends AbstractGameAction {
 
     public void update() {
         if (this.p.discardPile.size() > 0) {
-            Iterator var1 = this.p.discardPile.group.iterator();
+            Iterator<AbstractCard> var1 = this.p.discardPile.group.iterator();
 
             label21:
             while(true) {
@@ -35,7 +35,7 @@ public class AllMagicToHandAction extends AbstractGameAction {
                         break label21;
                     }
 
-                    card = (AbstractCard)var1.next();
+                    card = var1.next();
                 } while(!card.hasTag(CardTagEnum.Magic));
 
                 this.addToBot(new DiscardToHandAction(card));

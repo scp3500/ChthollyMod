@@ -1,17 +1,17 @@
 {
-  "Strike_Seles": {
+  "Strike_Chtholly": {
     "NAME": "打擊",
     "DESCRIPTION": "造成 !D! 點傷害。"
   },
-  "Defend_Seles": {
+  "Defend_Chtholly": {
     "NAME": "防禦",
     "DESCRIPTION": "獲得 !B! 點格擋。"
   },
-  "SavePower": {
+  "SavePower_Cht": {
     "NAME": "專注",
     "DESCRIPTION": " 保留 。 NL 妳的下壹張攻擊牌造成 !M! 點額外傷害。"
   },
-  "Printf": {
+  "Printf_Cht": {
     "NAME": "以身作則",
     "DESCRIPTION": " 對所有敵人造成 !D! 點傷害。 NL 將壹張 *專注 加入手牌 。"
   },
@@ -87,8 +87,8 @@
   },
   "Magic_Block": {
     "NAME": "魔力屏障",
-    "DESCRIPTION": " 獲得 !B! 點格擋。 NL 獲得 3 層 失憶 。 NL 獲得 !M! 層 人工制品 。",
-    "UPGRADE_DESCRIPTION": " 獲得 !B! 點格擋。 NL 獲得 3 層 失憶 。 NL 獲得 !M! 層 人工制品 。"
+    "DESCRIPTION": "獲得 !B! 點 格擋  !M! 次。 NL 抽牌堆每有一張\"魔力系列\"牌, 格擋次數額外增加 1 。 NL  魔力沖擊 ",
+    "UPGRADE_DESCRIPTION": " 獲得 !B! 點 格擋  !M! 次。 NL 抽牌堆每有一張\"魔力系列\"牌, 格擋次數額外增加 1 。 NL  魔力沖擊 "
   },
   "Scarborough_Fair": {
     "NAME": "斯卡布羅集市",
@@ -107,8 +107,8 @@
   },
   "Rosemary_N": {
     "NAME": "迷叠香",
-    "DESCRIPTION": " 失去 !M! 層 失憶 。 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " 失去 !M! 層 失憶 。 NL 消耗 "
+    "DESCRIPTION": " 失去 !M! 層 失憶 。 NL 隨機 發掘 一張牌。 NL 消耗 ",
+    "UPGRADE_DESCRIPTION": " 失去 !M! 層 失憶 。 NL 隨機 發掘 一張牌。 NL 消耗 "
   },
   "Thyme_N": {
     "NAME": "百裏香",
@@ -180,8 +180,8 @@
   },
   "Magic_Tap": {
     "NAME": "魔力打擊",
-    "DESCRIPTION": "造成 !D! 點傷害, 獲得 !M! 層 失憶 ",
-    "UPGRADE_DESCRIPTION": "造成 !D! 點傷害, 獲得 !M! 層 失憶 "
+    "DESCRIPTION": "造成 !D! 點傷害, 獲得 !M! 層 失憶  NL  轮回 ",
+    "UPGRADE_DESCRIPTION": "造成 !D! 點傷害, 獲得 !M! 層 失憶  NL  轮回 "
   },
   "Relive_N": {
     "NAME": "涅槃重生",
@@ -280,8 +280,8 @@
   },
   "Magic_Increase": {
     "NAME": "魔力增幅",
-    "DESCRIPTION": "妳打出的\"魔力系列\"牌會打出兩次",
-    "UPGRADE_DESCRIPTION": "妳打出的\"魔力系列\"牌會打出兩次"
+    "DESCRIPTION": "每回合打出的第1張牌\"魔力系列\"牌會打出兩次",
+    "UPGRADE_DESCRIPTION": "每回合打出的前2張牌\"魔力系列\"牌會打出兩次"
   },
   "Magic_Illusion": {
     "NAME": "魔力鋒芒",
@@ -295,8 +295,8 @@
   },
   "Magic_Avoid": {
     "NAME": "魔力極速",
-    "DESCRIPTION": "獲得 !B! 點 格擋。 NL 抽 !M! 張 牌 NL 獲得 2 層 失憶 ",
-    "UPGRADE_DESCRIPTION": "獲得 !B! 點 格擋。 NL 抽 !M! 張 牌 NL 獲得 2 層 失憶 "
+    "DESCRIPTION": "獲得 !B! 點 格擋。 NL 抽 !M! 張 牌 NL 獲得 2 層 失憶  NL  轮回 ",
+    "UPGRADE_DESCRIPTION": "獲得 !B! 點 格擋。 NL 抽 !M! 張 牌 NL 獲得 2 層 失憶  NL  轮回 "
   },
   "Magic_Fire": {
     "NAME": "魔力燃盡",
@@ -344,8 +344,8 @@
   },
   "Magic_Hash": {
     "NAME": "魔力驟然",
-    "DESCRIPTION": "造成 !D! 點傷害 !M! 次。 NL 給予 1 層 易傷 ",
-    "UPGRADE_DESCRIPTION": "造成 !D! 點傷害 !M! 次。 NL 給予 2 層 易傷 "
+    "DESCRIPTION": "造成 !D! 點傷害 2 次。 NL 給予 !M! 層 易傷 ",
+    "UPGRADE_DESCRIPTION": "造成 !D! 點傷害 2 次。 NL 給予 !M! 層 易傷 "
   },
   "Magic_Chain": {
     "NAME": "魔力連鎖",
@@ -374,8 +374,8 @@
   },
   "Probe_N": {
     "NAME": "試探",
-    "DESCRIPTION": " 造成 !D! 點傷害。 NL 選擇兩張牌 保留 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 點傷害。 NL 選擇兩張牌 保留 "
+    "DESCRIPTION": " 造成 !D! 點傷害。 NL 選擇一張牌 保留 一回合",
+    "UPGRADE_DESCRIPTION": " 造成 !D! 點傷害。 NL 選擇一張牌 保留 一回合"
   },
   "Magic_Draw": {
     "NAME": "魔力汲取",

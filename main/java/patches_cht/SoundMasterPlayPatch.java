@@ -13,7 +13,7 @@ import java.util.HashMap;
         paramtypes = {"java.lang.String", "boolean"}
 )
 public class SoundMasterPlayPatch {
-    public static HashMap<String, Sfx> map = new HashMap();
+    public static HashMap<String, Sfx> map = new HashMap<>();
 
     public SoundMasterPlayPatch() {
     }

@@ -1,29 +1,32 @@
 package util;
 
-import action.AddRelicAction;
-import cards.*;
-import com.megacrit.cardcrawl.actions.AbstractGameAction;
+import cards.chtho.*;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.cards.blue.*;
 import com.megacrit.cardcrawl.cards.green.*;
 import com.megacrit.cardcrawl.cards.purple.*;
 import com.megacrit.cardcrawl.cards.red.*;
-import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.characters.Ironclad;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import com.megacrit.cardcrawl.helpers.CardLibrary;
-
 import java.util.ArrayList;
+import java.util.HashMap;
 
-public class Cht_Helper extends AbstractGameAction {
+public class Cht_Helper{
     public static boolean isPlay = false;
 
     private Cht_Helper() {
     }
 
-    @Override
-    public void update() {
+    public static ArrayList<AbstractCard> getTrueCards(CardType type) {
+        HashMap<String,AbstractCard> cards = new HashMap<>();
+        int count = 0;
+        while (count < 3) {
+            AbstractCard c = getCard(type);
+            if (!cards.containsKey(c.name)) {
+                cards.put(c.name,c);
+                count++;
+            }
+        }
+        return new ArrayList<>(cards.values());
     }
 
     public static AbstractCard getMagicCard() {
@@ -372,5 +375,28 @@ public class Cht_Helper extends AbstractGameAction {
         purpleCards.add(new WreathOfFlame());
         int rng = AbstractDungeon.cardRandomRng.random(purpleCards.size() - 1);
         return purpleCards.get(rng);
+    }
+
+    public static AbstractCard getCard(CardType cardType) {
+        switch (cardType) {
+            case RED:
+                return getRedCard();
+            case GREEN:
+                return getGreenCard();
+            case BLUE:
+                return getBlueCard();
+            case PURPLE:
+                return getPurpleCard();
+            default:
+                return getMagicCard();
+        }
+    }
+
+    public enum CardType {
+        MAGIC,
+        RED,
+        GREEN,
+        BLUE,
+        PURPLE
     }
 }

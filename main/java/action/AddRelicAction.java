@@ -49,7 +49,7 @@ public class AddRelicAction extends AbstractGameAction {
                 this.isDone = true;
                 break;
             default:
-                System.out.println("出错了...");
+                //System.out.println("出错了...");
                 this.isDone = true;
                 break;
         }

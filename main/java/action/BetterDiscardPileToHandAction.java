@@ -13,9 +13,9 @@ import java.util.Iterator;
 
 public class BetterDiscardPileToHandAction extends AbstractGameAction {
     public static final String[] TEXT;
-    private AbstractPlayer player;
-    private int numberOfCards;
-    private boolean optional;
+    private final AbstractPlayer player;
+    private final int numberOfCards;
+    private final boolean optional;
 
     public BetterDiscardPileToHandAction(int numberOfCards, boolean optional) {
         this.actionType = ActionType.CARD_MANIPULATION;
@@ -33,20 +33,20 @@ public class BetterDiscardPileToHandAction extends AbstractGameAction {
         if (this.duration == this.startDuration) {
             if (!this.player.discardPile.isEmpty() && this.numberOfCards > 0) {
                 AbstractCard c;
-                Iterator var6;
+                Iterator<AbstractCard> var6;
                 if (this.player.discardPile.size() <= this.numberOfCards && !this.optional) {
-                    ArrayList<AbstractCard> cardsToMove = new ArrayList();
+                    ArrayList<AbstractCard> cardsToMove = new ArrayList<>();
                     var6 = this.player.discardPile.group.iterator();
 
                     while(var6.hasNext()) {
-                        c = (AbstractCard)var6.next();
+                        c = var6.next();
                         cardsToMove.add(c);
                     }
 
                     var6 = cardsToMove.iterator();
 
                     while(var6.hasNext()) {
-                        c = (AbstractCard)var6.next();
+                        c = var6.next();
                         if (this.player.hand.size() == 10) {
                             this.player.discardPile.moveToDiscardPile(c);
                             this.player.createHandIsFullDialog();
@@ -61,7 +61,7 @@ public class BetterDiscardPileToHandAction extends AbstractGameAction {
                     var6 = this.player.discardPile.group.iterator();
 
                     while(var6.hasNext()) {
-                        c = (AbstractCard)var6.next();
+                        c = var6.next();
                         temp.addToTop(c);
                     }
 
@@ -86,10 +86,8 @@ public class BetterDiscardPileToHandAction extends AbstractGameAction {
             }
         } else {
             if (!AbstractDungeon.gridSelectScreen.selectedCards.isEmpty()) {
-                Iterator var1 = AbstractDungeon.gridSelectScreen.selectedCards.iterator();
 
-                while(var1.hasNext()) {
-                    AbstractCard c = (AbstractCard)var1.next();
+                for (AbstractCard c : AbstractDungeon.gridSelectScreen.selectedCards) {
                     if (this.player.hand.size() == 10) {
                         this.player.discardPile.moveToDiscardPile(c);
                         this.player.createHandIsFullDialog();

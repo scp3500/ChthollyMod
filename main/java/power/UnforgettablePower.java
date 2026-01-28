@@ -1,8 +1,3 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 package power;
 import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.core.AbstractCreature;
@@ -20,7 +15,7 @@ public class UnforgettablePower extends AbstractPower {
         this.ID = "Unforgettable";
         this.owner = owner;
         this.type = PowerType.BUFF;
-        this.amount = 1;
+        this.amount = 4;
         this.updateDescription();
         this.loadRegion("noPain");
         GameActionManager var10000 = AbstractDungeon.actionManager;
@@ -28,7 +23,7 @@ public class UnforgettablePower extends AbstractPower {
     }
 
     public void updateDescription() {
-        this.description = powerStrings.DESCRIPTIONS[0] + this.amount * 4 + powerStrings.DESCRIPTIONS[1];
+        this.description = powerStrings.DESCRIPTIONS[0] + this.amount + powerStrings.DESCRIPTIONS[1];
     }
 
     public void stackPower(int stackAmount) {

@@ -1,6 +1,6 @@
 package cards.special;
 
-import basemod.abstracts.CustomCard;
+import cards.AbstractChthollyCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -13,14 +13,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import power.Lose_Memory_Power;
 
-public class Get_Memory extends CustomCard {
+public class Get_Memory extends AbstractChthollyCard {
     public static final String ID = "Get_Memory";
     private static final CardStrings cardStrings;
     public static final int NUM1 = 4;
     public static final int NUM2 = 8;
 
     public Get_Memory() {
-        super("Get_Memory", cardStrings.NAME, "img/cards_Seles/Get_Memory.png", -2, cardStrings.DESCRIPTION, CardType.STATUS, CardColor.COLORLESS, CardRarity.COMMON, CardTarget.NONE);
+        super("Get_Memory", cardStrings.NAME, "img/cards_Chtholly/Get_Memory.png", -2, cardStrings.DESCRIPTION, CardType.STATUS, CardColor.COLORLESS, CardRarity.COMMON, CardTarget.NONE);
     }
 
     public void use(AbstractPlayer p, AbstractMonster m) {

@@ -10,8 +10,8 @@ import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
 public class Some_KicksAction extends AbstractGameAction {
     public int damage;
     private boolean freeToPlayOnce = false;
-    private DamageInfo.DamageType damageType;
-    private AbstractPlayer p;
+    private final DamageInfo.DamageType damageType;
+    private final AbstractPlayer p;
     private int energyOnUse = -1;
 
     public Some_KicksAction(AbstractPlayer p, int damage, DamageInfo.DamageType damageType, boolean freeToPlayOnce, int energyOnUse) {

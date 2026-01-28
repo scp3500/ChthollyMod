@@ -5,7 +5,7 @@
 
 package power;
 
-import cards.SavePower;
+import cards.chtho.SavePower_Cht;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -29,7 +29,7 @@ public class Magic_FocusPower extends AbstractPower {
     public void atStartOfTurn() {
         if (!AbstractDungeon.getMonsters().areMonstersBasicallyDead()) {
             this.flash();
-            this.addToBot(new MakeTempCardInHandAction(new SavePower(), this.amount, false));
+            this.addToBot(new MakeTempCardInHandAction(new SavePower_Cht(), this.amount, false));
         }
 
     }
