@@ -2,10 +2,14 @@ package characters;
 
 import basemod.abstracts.CustomPlayer;
 import cards.chtho.Combo_Attack;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.esotericsoftware.spine.AnimationState;
+import com.esotericsoftware.spine.Slot;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -25,7 +29,7 @@ import com.megacrit.cardcrawl.screens.CharSelectInfo;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import patches_cht.AbstractCardEnum;
 import patches_cht.ThmodClassEnum;
-import util.Cht_Helper;
+import vfx.MemoryTransformParticle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,6 +50,8 @@ public class chtholly extends CustomPlayer {
     public static final String SKIN_BLUE = "blue";
     public static final String SKIN_MID = "mid";
     public static final String SKIN_RED = "red";
+
+    private static final float HAIR_TRANSITION_DUR = 1.15F;
 
     private static final String[] ORB_TEXTURES = new String[] {
             "img/UI_Chtholly/EPanel/layer5.png", "img/UI_Chtholly/EPanel/layer4.png",
@@ -68,7 +74,11 @@ public class chtholly extends CustomPlayer {
 
     public static final Color SILVER = CardHelper.getColor(200, 200, 200);
 
-    private String currentSkin = SKIN_BLUE;
+    // 动态发色渐变状态
+    private String baseHairStage = SKIN_BLUE;
+    private String targetHairStage = SKIN_BLUE;
+    private float hairTransitionTimer = 0.0F;
+    private float particleSpawnTimer = 0.0F;
 
     public chtholly(String name) {
         super(name, ThmodClassEnum.Seles_CLASS, ORB_TEXTURES, ORB_VFX, LAYER_SPEED, null, null);
@@ -84,31 +94,73 @@ public class chtholly extends CustomPlayer {
                 new EnergyManager(ENERGY_PER_TURN)
         );
         this.loadAnimation(SPINE_ATLAS, SPINE_JSON, 1.0F);
-        this.stateData.setDefaultMix(0.15F);
-        setHairStage(SKIN_BLUE);
+        this.stateData.setDefaultMix(0.18F);
+        applyHairStageImmediate(SKIN_BLUE);
         AnimationState.TrackEntry e = this.state.setAnimation(0, "idle", true);
         e.setTime(e.getEndTime() * MathUtils.random());
         e.setTimeScale(1.0F);
     }
 
-    /**
-     * Switch Spine hair/eye skin ("blue" / "mid" / "red") seamlessly mid-animation.
-     */
-    public void setHairStage(String skinName) {
-        if (skinName == null || skinName.equals(this.currentSkin) && this.skeleton != null && this.skeleton.getSkin() != null) {
+    private void setHairSlotAttachments(String suffix, String stage) {
+        if (this.skeleton == null) {
             return;
         }
-        this.currentSkin = skinName;
-        if (this.skeleton != null) {
-            this.skeleton.setSkin(skinName);
-            this.skeleton.setSlotsToSetupPose();
-        } else {
-            if (SKIN_RED.equals(skinName)) {
-                this.img = Cht_Helper.getTexture(SELES_STAND_End);
-            } else if (SKIN_MID.equals(skinName)) {
-                this.img = Cht_Helper.getTexture(SELES_STAND_Mid);
-            } else {
-                this.img = Cht_Helper.getTexture(SELES_STAND);
+        this.skeleton.setAttachment("hair_L_" + suffix, "hair_L_" + stage);
+        this.skeleton.setAttachment("hair_R_" + suffix, "hair_R_" + stage);
+        this.skeleton.setAttachment("head_" + suffix, "head_" + stage);
+    }
+
+    private void setHairSlotAlpha(String suffix, float alpha) {
+        if (this.skeleton == null) {
+            return;
+        }
+        float clamped = MathUtils.clamp(alpha, 0.0F, 1.0F);
+        Slot sL = this.skeleton.findSlot("hair_L_" + suffix);
+        Slot sR = this.skeleton.findSlot("hair_R_" + suffix);
+        Slot sH = this.skeleton.findSlot("head_" + suffix);
+        if (sL != null) sL.getColor().a = clamped;
+        if (sR != null) sR.getColor().a = clamped;
+        if (sH != null) sH.getColor().a = clamped;
+    }
+
+    private void applyHairStageImmediate(String stage) {
+        this.baseHairStage = stage;
+        this.targetHairStage = stage;
+        this.hairTransitionTimer = 0.0F;
+        setHairSlotAttachments("base", stage);
+        setHairSlotAttachments("overlay", stage);
+        setHairSlotAlpha("base", 1.0F);
+        setHairSlotAlpha("overlay", 0.0F);
+    }
+
+    /**
+     * Dynamically transition Chtholly's hair/eye color ("blue" / "mid" / "red")
+     * with a 1.15s smooth cross-fade, glowing spirit ember particles, and hair flare.
+     */
+    public void setHairStage(String stage) {
+        if (stage == null || stage.equals(this.targetHairStage)) {
+            return;
+        }
+        String previous = this.targetHairStage;
+        this.baseHairStage = previous;
+        this.targetHairStage = stage;
+        this.hairTransitionTimer = HAIR_TRANSITION_DUR;
+        this.particleSpawnTimer = 0.0F;
+
+        setHairSlotAttachments("base", this.baseHairStage);
+        setHairSlotAttachments("overlay", this.targetHairStage);
+        setHairSlotAlpha("base", 1.0F);
+        setHairSlotAlpha("overlay", 0.0F);
+
+        playOneShotAnimation("transform");
+
+        // Initial burst of glowing memory particles around Chtholly's hair
+        if (AbstractDungeon.effectList != null) {
+            boolean toRed = !SKIN_BLUE.equals(stage);
+            float headX = this.drawX;
+            float headY = this.drawY + 205.0F * Settings.scale;
+            for (int i = 0; i < 12; i++) {
+                AbstractDungeon.effectList.add(new MemoryTransformParticle(headX, headY, toRed));
             }
         }
     }
@@ -121,9 +173,37 @@ public class chtholly extends CustomPlayer {
     }
 
     @Override
+    public void renderPlayerImage(SpriteBatch sb) {
+        if (this.hairTransitionTimer > 0.0F) {
+            float dt = Gdx.graphics.getDeltaTime();
+            this.hairTransitionTimer = Math.max(0.0F, this.hairTransitionTimer - dt);
+            float rawProgress = 1.0F - (this.hairTransitionTimer / HAIR_TRANSITION_DUR);
+            float blend = Interpolation.pow2InOut.apply(rawProgress);
+
+            setHairSlotAlpha("base", 1.0F - blend);
+            setHairSlotAlpha("overlay", blend);
+
+            // Spawn trailing spirit embers throughout the color transition
+            this.particleSpawnTimer -= dt;
+            if (this.particleSpawnTimer <= 0.0F && AbstractDungeon.effectList != null) {
+                this.particleSpawnTimer = 0.06F;
+                boolean toRed = !SKIN_BLUE.equals(this.targetHairStage);
+                float headX = this.drawX;
+                float headY = this.drawY + 205.0F * Settings.scale;
+                AbstractDungeon.effectList.add(new MemoryTransformParticle(headX, headY, toRed));
+            }
+
+            if (this.hairTransitionTimer == 0.0F) {
+                applyHairStageImmediate(this.targetHairStage);
+            }
+        }
+        super.renderPlayerImage(sb);
+    }
+
+    @Override
     public void applyPreCombatLogic() {
         super.applyPreCombatLogic();
-        setHairStage(SKIN_BLUE);
+        applyHairStageImmediate(SKIN_BLUE);
         if (this.state != null) {
             this.state.setAnimation(0, "idle", true);
         }
