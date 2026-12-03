@@ -48,10 +48,10 @@ public class SenioriousSlashEffect extends AbstractGameEffect {
             if (this.heavyCross) {
                 CardCrawlGame.screenShake.shake(ScreenShake.ShakeIntensity.MED, ScreenShake.ShakeDur.SHORT, false);
             }
-            if (AbstractDungeon.effectList != null) {
+            if (AbstractDungeon.effectsQueue != null) {
                 int count = this.heavyCross ? 18 : 10;
                 for (int i = 0; i < count; i++) {
-                    AbstractDungeon.effectList.add(new SlashSpark(this.x, this.y, this.heavyCross));
+                    AbstractDungeon.effectsQueue.add(new SlashSpark(this.x, this.y, this.heavyCross));
                 }
             }
         }

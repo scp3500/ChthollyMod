@@ -156,12 +156,12 @@ public class chtholly extends CustomPlayer {
         playOneShotAnimation("transform");
 
         // Initial burst of glowing memory particles around Chtholly's hair
-        if (AbstractDungeon.effectList != null) {
+        if (AbstractDungeon.effectsQueue != null) {
             boolean toRed = !SKIN_BLUE.equals(stage);
             float headX = this.drawX;
             float headY = this.drawY + 205.0F * Settings.scale;
             for (int i = 0; i < 12; i++) {
-                AbstractDungeon.effectList.add(new MemoryTransformParticle(headX, headY, toRed));
+                AbstractDungeon.effectsQueue.add(new MemoryTransformParticle(headX, headY, toRed));
             }
         }
     }
@@ -186,12 +186,12 @@ public class chtholly extends CustomPlayer {
 
             // Spawn trailing spirit embers throughout the color transition
             this.particleSpawnTimer -= dt;
-            if (this.particleSpawnTimer <= 0.0F && AbstractDungeon.effectList != null) {
+            if (this.particleSpawnTimer <= 0.0F && AbstractDungeon.effectsQueue != null) {
                 this.particleSpawnTimer = 0.06F;
                 boolean toRed = !SKIN_BLUE.equals(this.targetHairStage);
                 float headX = this.drawX;
                 float headY = this.drawY + 205.0F * Settings.scale;
-                AbstractDungeon.effectList.add(new MemoryTransformParticle(headX, headY, toRed));
+                AbstractDungeon.effectsQueue.add(new MemoryTransformParticle(headX, headY, toRed));
             }
 
             if (this.hairTransitionTimer == 0.0F) {

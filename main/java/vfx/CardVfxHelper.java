@@ -42,7 +42,7 @@ public final class CardVfxHelper {
     }
 
     public static void triggerForCard(AbstractCard card, AbstractPlayer player, AbstractMonster target) {
-        if (card == null || player == null || AbstractDungeon.effectList == null) {
+        if (card == null || player == null || AbstractDungeon.effectsQueue == null) {
             return;
         }
 
@@ -54,26 +54,26 @@ public final class CardVfxHelper {
 
         // 1. Signature showcase cards
         if (chthollyMod.makeID("Scarborough_Fair").equals(id)) {
-            AbstractDungeon.effectList.add(new ScarboroughFairEffect());
+            AbstractDungeon.effectsQueue.add(new ScarboroughFairEffect());
         } else if (chthollyMod.makeID("The_Happiest").equals(id)) {
-            AbstractDungeon.effectList.add(new HappiestStarlightEffect(player.drawX, player.drawY));
+            AbstractDungeon.effectsQueue.add(new HappiestStarlightEffect(player.drawX, player.drawY));
         } else if (chthollyMod.makeID("Relive_N").equals(id)) {
-            AbstractDungeon.effectList.add(new MemoryPurifyEffect(px, py));
+            AbstractDungeon.effectsQueue.add(new MemoryPurifyEffect(px, py));
         }
 
         // 2. Heavy crimson-cyan cross-slash finishers
         if (HEAVY_CROSS_CARDS.contains(id)) {
             if (target != null) {
-                AbstractDungeon.effectList.add(new SenioriousSlashEffect(tx, ty, true));
+                AbstractDungeon.effectsQueue.add(new SenioriousSlashEffect(tx, ty, true));
             } else if (AbstractDungeon.getCurrRoom() != null && AbstractDungeon.getCurrRoom().monsters != null) {
                 for (AbstractMonster m : AbstractDungeon.getCurrRoom().monsters.monsters) {
                     if (!m.isDeadOrEscaped()) {
-                        AbstractDungeon.effectList.add(new SenioriousSlashEffect(m.hb.cX, m.hb.cY, true));
+                        AbstractDungeon.effectsQueue.add(new SenioriousSlashEffect(m.hb.cX, m.hb.cY, true));
                     }
                 }
             }
         } else if (SWORD_SLASH_CARDS.contains(id)) {
-            AbstractDungeon.effectList.add(new SenioriousSlashEffect(tx, ty, false));
+            AbstractDungeon.effectsQueue.add(new SenioriousSlashEffect(tx, ty, false));
         }
 
         // 3. Magic-series cards (auto-scales intensity with timesUpgraded, e.g. Magic_Fire)
@@ -81,7 +81,7 @@ public final class CardVfxHelper {
             int intensity = 1 + Math.max(0, card.timesUpgraded);
             float fx = (card.type == AbstractCard.CardType.ATTACK && target != null) ? tx : px;
             float fy = (card.type == AbstractCard.CardType.ATTACK && target != null) ? ty : player.drawY + 60.0F * Settings.scale;
-            AbstractDungeon.effectList.add(new MagicAuraEffect(fx, fy, intensity));
+            AbstractDungeon.effectsQueue.add(new MagicAuraEffect(fx, fy, intensity));
         }
     }
 }

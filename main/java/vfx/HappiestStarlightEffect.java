@@ -32,11 +32,11 @@ public class HappiestStarlightEffect extends AbstractGameEffect {
     public void update() {
         if (!this.triggered) {
             this.triggered = true;
-            if (AbstractDungeon.effectList != null) {
-                AbstractDungeon.effectList.add(new BorderLongFlashEffect(new Color(1.0F, 0.35F, 0.45F, 0.85F), true));
-                AbstractDungeon.effectList.add(new BorderLongFlashEffect(new Color(0.35F, 0.82F, 1.0F, 0.75F), true));
+            if (AbstractDungeon.effectsQueue != null) {
+                AbstractDungeon.effectsQueue.add(new BorderLongFlashEffect(new Color(1.0F, 0.35F, 0.45F, 0.85F), true));
+                AbstractDungeon.effectsQueue.add(new BorderLongFlashEffect(new Color(0.35F, 0.82F, 1.0F, 0.75F), true));
                 for (int i = 0; i < 20; i++) {
-                    AbstractDungeon.effectList.add(new MemoryTransformParticle(this.x, this.y + 160.0F * Settings.scale, i % 2 == 0));
+                    AbstractDungeon.effectsQueue.add(new MemoryTransformParticle(this.x, this.y + 160.0F * Settings.scale, i % 2 == 0));
                 }
             }
         }

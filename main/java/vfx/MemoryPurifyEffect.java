@@ -31,10 +31,10 @@ public class MemoryPurifyEffect extends AbstractGameEffect {
     public void update() {
         if (!this.triggered) {
             this.triggered = true;
-            if (AbstractDungeon.effectList != null) {
-                AbstractDungeon.effectList.add(new BorderLongFlashEffect(new Color(0.35F, 0.85F, 1.0F, 0.75F), true));
+            if (AbstractDungeon.effectsQueue != null) {
+                AbstractDungeon.effectsQueue.add(new BorderLongFlashEffect(new Color(0.35F, 0.85F, 1.0F, 0.75F), true));
                 for (int i = 0; i < 16; i++) {
-                    AbstractDungeon.effectList.add(new MemoryTransformParticle(this.x, this.y, false));
+                    AbstractDungeon.effectsQueue.add(new MemoryTransformParticle(this.x, this.y, false));
                 }
             }
         }

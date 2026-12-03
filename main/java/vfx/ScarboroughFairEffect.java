@@ -34,10 +34,10 @@ public class ScarboroughFairEffect extends AbstractGameEffect {
         float dt = Gdx.graphics.getDeltaTime();
         this.duration -= dt;
         this.spawnTimer -= dt;
-        if (this.spawnTimer <= 0.0F && AbstractDungeon.effectList != null) {
+        if (this.spawnTimer <= 0.0F && AbstractDungeon.effectsQueue != null) {
             this.spawnTimer = 0.045F;
             Color c = HERB_COLORS[MathUtils.random(HERB_COLORS.length - 1)].cpy();
-            AbstractDungeon.effectList.add(new HerbShimmer(c));
+            AbstractDungeon.effectsQueue.add(new HerbShimmer(c));
         }
         if (this.duration <= 0.0F) {
             this.isDone = true;

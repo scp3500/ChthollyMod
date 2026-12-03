@@ -33,10 +33,10 @@ public class MagicAuraEffect extends AbstractGameEffect {
     public void update() {
         if (!this.spawned) {
             this.spawned = true;
-            if (AbstractDungeon.effectList != null) {
+            if (AbstractDungeon.effectsQueue != null) {
                 int sparks = 8 + this.intensity * 4;
                 for (int i = 0; i < sparks; i++) {
-                    AbstractDungeon.effectList.add(new MagicRuneSpark(this.x, this.y, this.intensity));
+                    AbstractDungeon.effectsQueue.add(new MagicRuneSpark(this.x, this.y, this.intensity));
                 }
             }
         }
