@@ -1,83 +1,83 @@
 
 chtholly.png
-size: 512,512
+size: 1024,1024
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
 body
   rotate: false
   xy: 4, 4
-  size: 136, 207
-  orig: 136, 207
-  offset: 0, 0
-  index: -1
-head_blue
-  rotate: false
-  xy: 144, 4
-  size: 124, 121
-  orig: 124, 121
-  offset: 0, 0
-  index: -1
-head_mid
-  rotate: false
-  xy: 272, 4
-  size: 124, 121
-  orig: 124, 121
-  offset: 0, 0
-  index: -1
-head_red
-  rotate: false
-  xy: 4, 215
-  size: 124, 121
-  orig: 124, 121
+  size: 338, 310
+  orig: 338, 310
   offset: 0, 0
   index: -1
 hair_L_blue
   rotate: false
-  xy: 132, 215
-  size: 50, 107
-  orig: 50, 107
+  xy: 346, 4
+  size: 125, 181
+  orig: 125, 181
   offset: 0, 0
   index: -1
 hair_L_mid
   rotate: false
-  xy: 186, 215
-  size: 50, 107
-  orig: 50, 107
+  xy: 475, 4
+  size: 125, 181
+  orig: 125, 181
   offset: 0, 0
   index: -1
 hair_L_red
   rotate: false
-  xy: 240, 215
-  size: 50, 107
-  orig: 50, 107
+  xy: 604, 4
+  size: 125, 181
+  orig: 125, 181
+  offset: 0, 0
+  index: -1
+head_blue
+  rotate: false
+  xy: 733, 4
+  size: 198, 179
+  orig: 198, 179
+  offset: 0, 0
+  index: -1
+head_mid
+  rotate: false
+  xy: 4, 318
+  size: 198, 179
+  orig: 198, 179
+  offset: 0, 0
+  index: -1
+head_red
+  rotate: false
+  xy: 206, 318
+  size: 198, 179
+  orig: 198, 179
   offset: 0, 0
   index: -1
 hair_R_blue
   rotate: false
-  xy: 294, 215
-  size: 39, 100
-  orig: 39, 100
+  xy: 408, 318
+  size: 60, 156
+  orig: 60, 156
   offset: 0, 0
   index: -1
 hair_R_mid
   rotate: false
-  xy: 337, 215
-  size: 39, 100
-  orig: 39, 100
+  xy: 472, 318
+  size: 60, 156
+  orig: 60, 156
   offset: 0, 0
   index: -1
 hair_R_red
   rotate: false
-  xy: 380, 215
-  size: 39, 100
-  orig: 39, 100
+  xy: 536, 318
+  size: 60, 156
+  orig: 60, 156
   offset: 0, 0
   index: -1
-weapon
+eye_blink
   rotate: false
-  xy: 4, 340
-  size: 180, 51
-  orig: 180, 51
+  xy: 600, 318
+  size: 93, 43
+  orig: 93, 43
   offset: 0, 0
   index: -1
