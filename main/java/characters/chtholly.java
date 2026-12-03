@@ -93,7 +93,7 @@ public class chtholly extends CustomPlayer {
                 0.0F, 5.0F, 240.0F, 300.0F,
                 new EnergyManager(ENERGY_PER_TURN)
         );
-        this.loadAnimation(SPINE_ATLAS, SPINE_JSON, 1.0F);
+        this.loadAnimation(SPINE_ATLAS, SPINE_JSON, 1.45F);
         this.stateData.setDefaultMix(0.18F);
         applyHairStageImmediate(SKIN_BLUE);
         AnimationState.TrackEntry e = this.state.setAnimation(0, "idle", true);
