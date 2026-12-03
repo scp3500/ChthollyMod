@@ -77,7 +77,7 @@ hair_R_red
 weapon
   rotate: false
   xy: 4, 340
-  size: 168, 51
-  orig: 168, 51
+  size: 180, 51
+  orig: 180, 51
   offset: 0, 0
   index: -1
