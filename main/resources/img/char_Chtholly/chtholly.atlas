@@ -74,3 +74,10 @@ hair_R_red
   orig: 39, 100
   offset: 0, 0
   index: -1
+weapon
+  rotate: false
+  xy: 4, 340
+  size: 168, 51
+  orig: 168, 51
+  offset: 0, 0
+  index: -1

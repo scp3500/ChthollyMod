@@ -178,7 +178,7 @@ public class chtholly extends CustomPlayer {
             float dt = Gdx.graphics.getDeltaTime();
             this.hairTransitionTimer = Math.max(0.0F, this.hairTransitionTimer - dt);
             float rawProgress = 1.0F - (this.hairTransitionTimer / HAIR_TRANSITION_DUR);
-            float blend = Interpolation.pow2InOut.apply(rawProgress);
+            float blend = Interpolation.pow2.apply(rawProgress);
 
             setHairSlotAlpha("base", 1.0F - blend);
             setHairSlotAlpha("overlay", blend);
