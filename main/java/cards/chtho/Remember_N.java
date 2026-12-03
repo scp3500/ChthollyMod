@@ -12,8 +12,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Remember_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Remember_N");
-    public static final String ID = "Remember_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Remember_N");
+    public static final String ID = "Chtholly:Remember_N";
 
     public Remember_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Remember_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);
@@ -24,8 +24,8 @@ public class Remember_N extends AbstractChthollyCard {
     }
 
     public void use(AbstractPlayer p, AbstractMonster m) {
-        if (p.getPower("Lose_Memory") != null) {
-            this.block = p.getPower("Lose_Memory").amount * this.magicNumber;
+        if (p.getPower("Chtholly:Lose_Memory") != null) {
+            this.block = p.getPower("Chtholly:Lose_Memory").amount * this.magicNumber;
         }
         addToBot((AbstractGameAction) new GainBlockAction((AbstractCreature) p, (AbstractCreature) p, this.block));
     }

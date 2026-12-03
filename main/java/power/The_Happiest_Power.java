@@ -13,7 +13,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import java.lang.reflect.Field;
 
 public class The_Happiest_Power extends AbstractPower {
-    public static final String POWER_ID = "The_Happiest";
+    public static final String POWER_ID = "Chtholly:The_Happiest";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -21,7 +21,7 @@ public class The_Happiest_Power extends AbstractPower {
 
     public The_Happiest_Power(AbstractCreature owner, int turns) {
         this.name = NAME;
-        this.ID = "The_Happiest";
+        this.ID = "Chtholly:The_Happiest";
         this.owner = owner;
         this.amount = turns;
         this.updateDescription();
@@ -73,15 +73,15 @@ public class The_Happiest_Power extends AbstractPower {
     public void atEndOfRound() {
         this.flash();
         if (this.amount == 0) {
-            this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "The_Happiest"));
+            this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Chtholly:The_Happiest"));
         } else {
-            this.addToBot(new ReducePowerAction(this.owner, this.owner, "The_Happiest", 1));
+            this.addToBot(new ReducePowerAction(this.owner, this.owner, "Chtholly:The_Happiest", 1));
         }
 
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("The_Happiest");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:The_Happiest");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

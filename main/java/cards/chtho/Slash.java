@@ -16,8 +16,8 @@ import com.megacrit.cardcrawl.powers.WeakPower;
 import patches_cht.AbstractCardEnum;
 
 public class Slash extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Slash");
-    public static final String ID = "Slash";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Slash");
+    public static final String ID = "Chtholly:Slash";
 
     public Slash() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Slash.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ENEMY);

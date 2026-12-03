@@ -7,12 +7,12 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class UnforgettablePower extends AbstractPower {
-    public static final String POWER_ID = "Unforgettable";
+    public static final String POWER_ID = "Chtholly:Unforgettable";
     private static final PowerStrings powerStrings;
 
     public UnforgettablePower(AbstractCreature owner) {
         this.name = powerStrings.NAME;
-        this.ID = "Unforgettable";
+        this.ID = "Chtholly:Unforgettable";
         this.owner = owner;
         this.type = PowerType.BUFF;
         this.amount = 4;
@@ -32,6 +32,6 @@ public class UnforgettablePower extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Unforgettable");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Unforgettable");
     }
 }

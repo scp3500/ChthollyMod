@@ -12,7 +12,7 @@ import com.megacrit.cardcrawl.relics.AbstractRelic;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 public class Tailsman_Yellow extends CustomRelic implements BetterOnLoseHpRelic {
-    public static final String ID = "Tailsman_Yellow";
+    public static final String ID = "Chtholly:Tailsman_Yellow";
     private static final String IMG = "img/relics_Chtholly/Tailsman_Yellow.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/Tailsman_Yellow.png";
 

@@ -1,5 +1,7 @@
 package characters;
 
+
+import util.Cht_Helper;
 import  basemod.abstracts.CustomPlayer;
 import cards.chtho.Combo_Attack;
 import com.badlogic.gdx.graphics.Color;
@@ -66,24 +68,24 @@ public class chtholly extends CustomPlayer {
     @Override
     public void applyPreCombatLogic() {
         super.applyPreCombatLogic();
-        this.img = ImageMaster.loadImage(chtholly.SELES_STAND);
+        this.img = Cht_Helper.getTexture(chtholly.SELES_STAND);
     }
 
     @Override
     public ArrayList<String> getStartingDeck() {
         //添加初始卡组
         ArrayList<String> retVal = new ArrayList<>();
-        retVal.add("Strike_Chtholly");
-        retVal.add("Strike_Chtholly");
-        retVal.add("Strike_Chtholly");
-        retVal.add("Strike_Chtholly");
-        retVal.add("Defend_Chtholly");
-        retVal.add("Defend_Chtholly");
-        retVal.add("Defend_Chtholly");
-        retVal.add("Defend_Chtholly");
-        retVal.add("Combo_Attack");
-        retVal.add("Brilliance_N");
-        //retVal.add("Magic_Out");
+        retVal.add("Chtholly:Strike_Chtholly");
+        retVal.add("Chtholly:Strike_Chtholly");
+        retVal.add("Chtholly:Strike_Chtholly");
+        retVal.add("Chtholly:Strike_Chtholly");
+        retVal.add("Chtholly:Defend_Chtholly");
+        retVal.add("Chtholly:Defend_Chtholly");
+        retVal.add("Chtholly:Defend_Chtholly");
+        retVal.add("Chtholly:Defend_Chtholly");
+        retVal.add("Chtholly:Combo_Attack");
+        retVal.add("Chtholly:Brilliance_N");
+        //retVal.add("Chtholly:Magic_Out");
         return retVal;
     }
 
@@ -91,8 +93,8 @@ public class chtholly extends CustomPlayer {
     public ArrayList<String> getStartingRelics() {
         //添加初始遗物
         ArrayList<String> retVal = new ArrayList<>();
-        retVal.add("C_Se");
-        UnlockTracker.markRelicAsSeen("C_Se");
+        retVal.add("Chtholly:C_Se");
+        UnlockTracker.markRelicAsSeen("Chtholly:C_Se");
         return retVal;
     }
 
@@ -223,7 +225,7 @@ public class chtholly extends CustomPlayer {
     public List<CutscenePanel> getCutscenePanels() {
         List<CutscenePanel> panels = new ArrayList<>();
 
-        if(AbstractDungeon.player.hasRelic("GreyHat")) {
+        if(AbstractDungeon.player.hasRelic("Chtholly:GreyHat")) {
             panels.add(new CutscenePanel("images/scenes/ironclad1.png"));
             panels.add(new CutscenePanel("images/scenes/ironclad2.png"));
             panels.add(new CutscenePanel("images/scenes/ironclad3.png"));

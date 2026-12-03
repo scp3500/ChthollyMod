@@ -11,8 +11,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Cover extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Cover");
-    public static final String ID = "Magic_Cover";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Cover");
+    public static final String ID = "Chtholly:Magic_Cover";
 
     public Magic_Cover() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Cover.png", 2, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);

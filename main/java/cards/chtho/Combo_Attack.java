@@ -19,13 +19,13 @@ import patches_cht.AbstractCardEnum;
  */
 public class Combo_Attack extends AbstractChthollyCard{
     //从.json文件中提取键名为Strike_Seles的信息
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Combo_Attack");
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Combo_Attack");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Chtholly/Combo_Attack.png";
     private static final int COST = 1;
     private static final int ATTACK_DMG = 2;
-    public static final String ID = "Combo_Attack";
+    public static final String ID = "Chtholly:Combo_Attack";
     //调用父类的构造方法，传参为super(卡牌ID,卡牌名称，能量花费，卡牌描述，卡牌类型，卡牌颜色，卡牌稀有度，卡牌目标)
     public Combo_Attack() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.BASIC, CardTarget.ENEMY);

@@ -20,8 +20,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Illusion extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Illusion");
-    public static final String ID = "Magic_Illusion";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Illusion");
+    public static final String ID = "Chtholly:Magic_Illusion";
 
     public Magic_Illusion() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Illusion.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ENEMY);

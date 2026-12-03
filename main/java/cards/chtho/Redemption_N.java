@@ -10,8 +10,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Redemption_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Redemption_N");
-    public static final String ID = "Redemption_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Redemption_N");
+    public static final String ID = "Chtholly:Redemption_N";
 
     public Redemption_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Redemption_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

@@ -12,8 +12,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Draw extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Draw");
-    public static final String ID = "Magic_Draw";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Draw");
+    public static final String ID = "Chtholly:Magic_Draw";
 
     public Magic_Draw() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Draw.png", 2, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.ENEMY);

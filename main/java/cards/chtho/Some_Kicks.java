@@ -11,8 +11,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Some_Kicks extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Some_Kicks");
-    public static final String ID = "Some_Kicks";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Some_Kicks");
+    public static final String ID = "Chtholly:Some_Kicks";
 
     public Some_Kicks() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Some_Kicks.png", -1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);

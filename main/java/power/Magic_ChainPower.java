@@ -9,12 +9,12 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import patches_cht.CardTagEnum;
 
 public class Magic_ChainPower extends AbstractPower {
-    public static final String POWER_ID = "Magic_Chain";
+    public static final String POWER_ID = "Chtholly:Magic_Chain";
     private static final PowerStrings powerStrings;
 
     public Magic_ChainPower(AbstractCreature owner, int drawAmt) {
         this.name = powerStrings.NAME;
-        this.ID = "Magic_Chain";
+        this.ID = "Chtholly:Magic_Chain";
         this.owner = owner;
         this.amount = drawAmt;
         this.updateDescription();
@@ -38,6 +38,6 @@ public class Magic_ChainPower extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Magic_Chain");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Magic_Chain");
     }
 }

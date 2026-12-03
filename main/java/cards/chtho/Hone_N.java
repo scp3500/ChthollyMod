@@ -16,8 +16,8 @@ import com.megacrit.cardcrawl.powers.DrawCardNextTurnPower;
 import patches_cht.AbstractCardEnum;
 
 public class Hone_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Hone_N");
-    public static final String ID = "Hone_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Hone_N");
+    public static final String ID = "Chtholly:Hone_N";
 
     public Hone_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Hone_N.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF_AND_ENEMY);

@@ -1,5 +1,7 @@
 package cards.chtho;
 
+
+import basemod.AutoAdd;
 import cards.AbstractChthollyCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
@@ -15,9 +17,10 @@ import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 import com.megacrit.cardcrawl.vfx.combat.ClashEffect;
 import patches_cht.AbstractCardEnum;
 
+@AutoAdd.Ignore
 public class Tenacity_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Tenacity_N");
-    public static final String ID = "Tenacity_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Tenacity_N");
+    public static final String ID = "Chtholly:Tenacity_N";
 
     public Tenacity_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Tenacity_N.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ALL_ENEMY);

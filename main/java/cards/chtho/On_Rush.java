@@ -15,8 +15,8 @@ import com.megacrit.cardcrawl.powers.VulnerablePower;
 import patches_cht.AbstractCardEnum;
 
 public class On_Rush extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("On_Rush");
-    public static final String ID = "On_Rush";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:On_Rush");
+    public static final String ID = "Chtholly:On_Rush";
 
     public On_Rush() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/On_Rush.png", 0, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

@@ -12,8 +12,8 @@ import com.megacrit.cardcrawl.powers.RegenPower;
 import patches_cht.AbstractCardEnum;
 
 public class Parsley_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Parsley_N");
-    public static final String ID = "Parsley_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Parsley_N");
+    public static final String ID = "Chtholly:Parsley_N";
 
     public Parsley_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Parsley_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

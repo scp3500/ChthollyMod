@@ -16,8 +16,8 @@ import com.megacrit.cardcrawl.powers.DexterityPower;
 import patches_cht.AbstractCardEnum;
 
 public class Adjust_Sword extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Adjust_Sword");
-    public static final String ID = "Adjust_Sword";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Adjust_Sword");
+    public static final String ID = "Chtholly:Adjust_Sword";
 
     public Adjust_Sword() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Adjust_Sword.png", 0, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);

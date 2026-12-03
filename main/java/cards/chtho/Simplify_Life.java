@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Simplify_Life extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Simplify_Life");
-    public static final String ID = "Simplify_Life";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Simplify_Life");
+    public static final String ID = "Chtholly:Simplify_Life";
 
     public Simplify_Life() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Simplify_Life.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

@@ -19,7 +19,7 @@ import power.Lose_Memory_Power;
  * 备注: 初始遗物（面向对象入门）
  */
 public class C_Se extends CustomRelic {
-    public static final String ID = "C_Se";
+    public static final String ID = "Chtholly:C_Se";
     private static final String IMG = "img/relics_Chtholly/C_Se.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/C_Se.png";
 

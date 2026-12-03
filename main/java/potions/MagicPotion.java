@@ -12,13 +12,13 @@ import com.megacrit.cardcrawl.potions.AbstractPotion;
 import util.Cht_Helper;
 
 public class MagicPotion extends AbstractPotion {
-    public static final String POTION_ID = "MagicPotion";
+    public static final String POTION_ID = "Chtholly:MagicPotion";
     private static final PotionStrings potionStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
 
     public MagicPotion() {
-        super(NAME, "MagicPotion", PotionRarity.RARE, PotionSize.EYE, PotionEffect.RAINBOW, Color.WHITE, (Color)null, (Color)null);
+        super(NAME, "Chtholly:MagicPotion", PotionRarity.RARE, PotionSize.EYE, PotionEffect.RAINBOW, Color.WHITE, (Color)null, (Color)null);
         this.potency = this.getPotency();
         if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
             this.description = potionStrings.DESCRIPTIONS[1];
@@ -65,7 +65,7 @@ public class MagicPotion extends AbstractPotion {
     }
 
     static {
-        potionStrings = CardCrawlGame.languagePack.getPotionString("MagicPotion");
+        potionStrings = CardCrawlGame.languagePack.getPotionString("Chtholly:MagicPotion");
         NAME = potionStrings.NAME;
         DESCRIPTIONS = potionStrings.DESCRIPTIONS;
     }

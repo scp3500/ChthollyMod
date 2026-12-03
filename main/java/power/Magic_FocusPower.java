@@ -14,12 +14,12 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class Magic_FocusPower extends AbstractPower {
-    public static final String POWER_ID = "Magic_Focus";
+    public static final String POWER_ID = "Chtholly:Magic_Focus";
     private static final PowerStrings powerStrings;
 
     public Magic_FocusPower(AbstractCreature owner, int bladeAmt) {
         this.name = powerStrings.NAME;
-        this.ID = "Magic_Focus";
+        this.ID = "Chtholly:Magic_Focus";
         this.owner = owner;
         this.amount = bladeAmt;
         this.updateDescription();
@@ -49,6 +49,6 @@ public class Magic_FocusPower extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Magic_Focus");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Magic_Focus");
     }
 }

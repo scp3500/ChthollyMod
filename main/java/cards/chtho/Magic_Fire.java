@@ -17,7 +17,7 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Fire extends AbstractChthollyCard {
-    public static final String ID = "Magic_Fire";
+    public static final String ID = "Chtholly:Magic_Fire";
     private static final CardStrings cardStrings;
 
     public Magic_Fire() {
@@ -60,7 +60,7 @@ public class Magic_Fire extends AbstractChthollyCard {
     }
 
     static {
-        cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Fire");
+        cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Fire");
     }
 }
 

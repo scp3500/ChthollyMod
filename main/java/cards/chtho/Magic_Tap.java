@@ -19,8 +19,8 @@ import patches_cht.CardTagEnum;
 import power.Lose_Memory_Power;
 
 public class Magic_Tap extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Tap");
-    public static final String ID = "Magic_Tap";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Tap");
+    public static final String ID = "Chtholly:Magic_Tap";
     public Magic_Tap() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Tap.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ENEMY);
         this.baseDamage = 7;

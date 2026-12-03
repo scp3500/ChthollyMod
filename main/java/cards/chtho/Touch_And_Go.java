@@ -13,8 +13,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Touch_And_Go extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Touch_And_Go");
-    public static final String ID = "Touch_And_Go";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Touch_And_Go");
+    public static final String ID = "Chtholly:Touch_And_Go";
 
     public Touch_And_Go() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Touch_And_Go.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ENEMY);

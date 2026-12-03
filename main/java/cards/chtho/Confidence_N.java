@@ -11,8 +11,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Confidence_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Confidence_N");
-    public static final String ID = "Confidence_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Confidence_N");
+    public static final String ID = "Chtholly:Confidence_N";
 
     public Confidence_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Confidence_N.png", 0, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

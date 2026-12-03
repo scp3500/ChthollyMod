@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.MyLoseStrengthPower;
 
 public class Butter_Cake extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Butter_Cake");
-    public static final String ID = "Butter_Cake";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Butter_Cake");
+    public static final String ID = "Chtholly:Butter_Cake";
 
     public Butter_Cake() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Butter_Cake.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

@@ -16,8 +16,8 @@ import power.Lose_Memory_Power;
 import power.Magic_FocusPower;
 
 public class Magic_Focus extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Focus");
-    public static final String ID = "Magic_Focus";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Focus");
+    public static final String ID = "Chtholly:Magic_Focus";
 
     public Magic_Focus() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Focus.png", 1, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

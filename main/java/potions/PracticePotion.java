@@ -21,14 +21,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 public class PracticePotion extends AbstractPotion {
-    public static final String POTION_ID = "PracticePotion";
+    public static final String POTION_ID = "Chtholly:PracticePotion";
     private static final PotionStrings potionStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
     private AbstractCard theCard = null;
 
     public PracticePotion() {
-        super(NAME, "PracticePotion", PotionRarity.UNCOMMON, PotionSize.ANVIL, PotionColor.FRUIT);
+        super(NAME, "Chtholly:PracticePotion", PotionRarity.UNCOMMON, PotionSize.ANVIL, PotionColor.FRUIT);
         this.potency = this.getPotency();
         if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
             this.description = potionStrings.DESCRIPTIONS[1];
@@ -97,7 +97,7 @@ public class PracticePotion extends AbstractPotion {
     }
 
     static {
-        potionStrings = CardCrawlGame.languagePack.getPotionString("PracticePotion");
+        potionStrings = CardCrawlGame.languagePack.getPotionString("Chtholly:PracticePotion");
         NAME = potionStrings.NAME;
         DESCRIPTIONS = potionStrings.DESCRIPTIONS;
     }

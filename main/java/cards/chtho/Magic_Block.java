@@ -13,8 +13,8 @@ import patches_cht.CardTagEnum;
 import power.Magic_ImpactPower;
 
 public class Magic_Block extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Block");
-    public static final String ID = "Magic_Block";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Block");
+    public static final String ID = "Chtholly:Magic_Block";
     public static final int LOSE = 3;
 
     public Magic_Block() {

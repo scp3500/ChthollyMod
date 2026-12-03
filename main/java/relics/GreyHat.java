@@ -10,7 +10,7 @@ import com.megacrit.cardcrawl.relics.AbstractRelic;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 public class GreyHat extends CustomRelic {
-    public static final String ID = "GreyHat";
+    public static final String ID = "Chtholly:GreyHat";
     private static final String IMG = "img/relics_Chtholly/GreyHat.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/GreyHat.png";
 

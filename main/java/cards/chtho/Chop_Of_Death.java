@@ -16,8 +16,8 @@ import patches_cht.AbstractCardEnum;
 import power.Near_Death_Power;
 
 public class Chop_Of_Death extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chop_Of_Death");
-    public static final String ID = "Chop_Of_Death";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Chop_Of_Death");
+    public static final String ID = "Chtholly:Chop_Of_Death";
 
     public Chop_Of_Death() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Chop_Of_Death.png", 2, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF_AND_ENEMY);

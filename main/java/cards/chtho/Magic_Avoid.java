@@ -19,8 +19,8 @@ import patches_cht.CardTagEnum;
 import power.Lose_Memory_Power;
 
 public class Magic_Avoid extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Avoid");
-    public static final String ID = "Magic_Avoid";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Avoid");
+    public static final String ID = "Chtholly:Magic_Avoid";
 
     public Magic_Avoid() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Avoid.png", 2, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

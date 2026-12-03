@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.GuardPower;
 
 public class Sword_LPT extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Sword_LPT");
-    public static final String ID = "Sword_LPT";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Sword_LPT");
+    public static final String ID = "Chtholly:Sword_LPT";
 
     public Sword_LPT() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Sword_LPT.png", 2, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

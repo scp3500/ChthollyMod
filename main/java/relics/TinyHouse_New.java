@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.Random;
 
 public class TinyHouse_New extends CustomRelic {
-    public static final String ID = "TinyHouse_New";
+    public static final String ID = "Chtholly:TinyHouse_New";
     private static final String IMG = "img/relics_Chtholly/tinyHouse.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/tinyHouse.png";
 

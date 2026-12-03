@@ -23,7 +23,7 @@ import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 import com.megacrit.cardcrawl.vfx.combat.PressurePointEffect;
 
 public class ErodedPower extends AbstractPower {
-    public static final String POWER_ID = "Poison";
+    public static final String POWER_ID = "Chtholly:Eroded";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -32,7 +32,7 @@ public class ErodedPower extends AbstractPower {
 
     public ErodedPower(AbstractCreature owner, AbstractCreature source, int erodedAmt) {
         this.name = NAME;
-        this.ID = "Eroded";
+        this.ID = "Chtholly:Eroded";
         this.owner = owner;
         this.source = source;
         this.amount = erodedAmt;
@@ -51,8 +51,8 @@ public class ErodedPower extends AbstractPower {
     }
 
     public void updateDescription() {
-        if (this.source.getPower("Lose_Memory") != null) {
-            this.description = DESCRIPTIONS[0] + this.source.getPower("Lose_Memory").amount + DESCRIPTIONS[1];
+        if (this.source.getPower("Chtholly:Lose_Memory") != null) {
+            this.description = DESCRIPTIONS[0] + this.source.getPower("Chtholly:Lose_Memory").amount + DESCRIPTIONS[1];
         }else {
             this.description = DESCRIPTIONS[0] + 0 + DESCRIPTIONS[1];
         }
@@ -63,28 +63,28 @@ public class ErodedPower extends AbstractPower {
     }
 
     public void atStartOfTurn() {
-        if (AbstractDungeon.getCurrRoom().phase == RoomPhase.COMBAT && !AbstractDungeon.getMonsters().areMonstersBasicallyDead() && this.source.getPower("Lose_Memory") != null) {
+        if (AbstractDungeon.getCurrRoom().phase == RoomPhase.COMBAT && !AbstractDungeon.getMonsters().areMonstersBasicallyDead() && this.source.getPower("Chtholly:Lose_Memory") != null) {
             this.flashWithoutSound();
             if (this.owner != null) {
                 addToBot((AbstractGameAction)new VFXAction((AbstractGameEffect)new PressurePointEffect(this.owner.hb.cX, this.owner.hb.cY)));
             }
-                addToBot((AbstractGameAction)new ApplyPowerAction((AbstractCreature)this.owner, (AbstractCreature)this.source, (AbstractPower)new MarkPower((AbstractCreature)this.owner, this.source.getPower("Lose_Memory").amount), this.source.getPower("Lose_Memory").amount));
+                addToBot((AbstractGameAction)new ApplyPowerAction((AbstractCreature)this.owner, (AbstractCreature)this.source, (AbstractPower)new MarkPower((AbstractCreature)this.owner, this.source.getPower("Chtholly:Lose_Memory").amount), this.source.getPower("Chtholly:Lose_Memory").amount));
                 addToBot((AbstractGameAction)new TriggerMarksAction(new PressurePoints()));
         }
         if (this.justApplied) {
             this.justApplied = false;
         } else {
             if (this.amount == 0) {
-                this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Eroded"));
+                this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Chtholly:Eroded"));
             } else {
-                this.addToBot(new ReducePowerAction(this.owner, this.owner, "Eroded", 1));
+                this.addToBot(new ReducePowerAction(this.owner, this.owner, "Chtholly:Eroded", 1));
             }
 
         }
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Eroded");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Eroded");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

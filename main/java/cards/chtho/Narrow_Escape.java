@@ -16,8 +16,8 @@ import com.megacrit.cardcrawl.powers.WeakPower;
 import patches_cht.AbstractCardEnum;
 
 public class Narrow_Escape extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Narrow_Escape");
-    public static final String ID = "Narrow_Escape";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Narrow_Escape");
+    public static final String ID = "Chtholly:Narrow_Escape";
 
     public Narrow_Escape() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Narrow_Escape.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

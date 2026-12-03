@@ -18,7 +18,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import patches_cht.CardTagEnum;
 
 public class Magic_IncreasePower extends AbstractPower {
-    public static final String POWER_ID = "Magic_Increase";
+    public static final String POWER_ID = "Chtholly:Magic_Increase";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -26,7 +26,7 @@ public class Magic_IncreasePower extends AbstractPower {
 
     public Magic_IncreasePower(AbstractCreature owner, int amount) {
         this.name = NAME;
-        this.ID = "Magic_Increase";
+        this.ID = "Chtholly:Magic_Increase";
         this.owner = owner;
         this.amount = amount;
         this.updateDescription();
@@ -71,7 +71,7 @@ public class Magic_IncreasePower extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Magic_Increase");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Magic_Increase");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

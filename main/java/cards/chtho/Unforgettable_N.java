@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.UnforgettablePower;
 
 public class Unforgettable_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Unforgettable_N");
-    public static final String ID = "Unforgettable_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Unforgettable_N");
+    public static final String ID = "Chtholly:Unforgettable_N";
 
     public Unforgettable_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Unforgettable_N.png", 1, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

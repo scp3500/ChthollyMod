@@ -11,8 +11,8 @@ import patches_cht.AbstractCardEnum;
 import power.The_Happiest_Power;
 
 public class The_Happiest extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("The_Happiest");
-    public static final String ID = "The_Happiest";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:The_Happiest");
+    public static final String ID = "Chtholly:The_Happiest";
 
     public The_Happiest() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/The_Happiest.png", 3, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);

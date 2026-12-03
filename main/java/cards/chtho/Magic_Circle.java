@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Circle extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Circle");
-    public static final String ID = "Magic_Circle";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Circle");
+    public static final String ID = "Chtholly:Magic_Circle";
 
     public Magic_Circle() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Circle.png", 2, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ENEMY);

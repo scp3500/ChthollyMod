@@ -17,8 +17,8 @@ import patches_cht.CardTagEnum;
 import power.Lose_Memory_Power;
 
 public class Magic_Overflow extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Overflow");
-    public static final String ID = "Magic_Overflow";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Overflow");
+    public static final String ID = "Chtholly:Magic_Overflow";
     public static final int GAIN = 1;
 
     public Magic_Overflow() {

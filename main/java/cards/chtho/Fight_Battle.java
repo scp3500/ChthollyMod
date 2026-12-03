@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Fight_Battle extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Fight_Battle");
-    public static final String ID = "Fight_Battle";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Fight_Battle");
+    public static final String ID = "Chtholly:Fight_Battle";
 
     public Fight_Battle() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Fight_Battle.png", 2, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF_AND_ENEMY);

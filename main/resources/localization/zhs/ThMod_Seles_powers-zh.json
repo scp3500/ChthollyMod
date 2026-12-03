@@ -1,11 +1,11 @@
 {
-  "GuiltyPower": {
+  "Chtholly:GuiltyPower": {
     "NAME": "负罪:",
     "DESCRIPTIONS": [
       "获得等层数的力量,回合结束时对自己增加等层数的缠绕"
     ]
   },
-  "Fearless_Of_Death": {
+  "Chtholly:Fearless_Of_Death": {
     "NAME": "无惧生死",
     "DESCRIPTIONS": [
       "每打出一张攻击牌, 抽 #b",
@@ -15,7 +15,7 @@
       " 点生命。"
     ]
   },
-  "Near_Death": {
+  "Chtholly:Near_Death": {
     "NAME": "杀意",
     "DESCRIPTIONS": [
       "每抽到一张 #y攻击牌, NL 对所有敌人造成 #b",
@@ -24,27 +24,27 @@
       " 回合。"
     ]
   },
-  "Lose_Memory": {
+  "Chtholly:Lose_Memory": {
     "NAME": "失忆",
     "DESCRIPTIONS": [
       "当你每次获得或失去 #y失忆 后, 若层数大于 #b5 点,则获得 #b2 点 #y力量 。",
       "当你的 #y失忆层数 不低于 #b10 时, 下回合失去 #b50% 生命"
     ]
   },
-  "Illusory_Ruckus": {
+  "Chtholly:Illusory_Ruckus": {
     "NAME": "涤荡",
     "DESCRIPTIONS": [
       "攻击牌耗能变为 #b0。 你每打出一张 #y攻击牌 ，都将其 #y消耗 。",
       "你每打出一张 #y攻击牌 ，都将其 #y消耗 。"
     ]
   },
-  "EndTurnDeathPower_New": {
+  "Chtholly:EndTurnDeathPower_New": {
     "NAME": "转世",
     "DESCRIPTIONS": [
       "在你的回合开始失去50%生命。"
     ]
   },
-  "Magic_Out": {
+  "Chtholly:Magic_Out": {
     "NAME": "魔力逸散",
     "DESCRIPTIONS": [
       "在你的回合开始时，获得 #b",
@@ -54,33 +54,33 @@
       " 。"
     ]
   },
-    "The_Happiest": {
-      "NAME": "不朽",
-      "DESCRIPTIONS": [
-        "受到致命攻击伤害会降为0"
-      ]
+  "Chtholly:The_Happiest": {
+    "NAME": "不朽",
+    "DESCRIPTIONS": [
+      "受到致命攻击伤害会降为0"
+    ]
   },
-  "Eroded": {
+  "Chtholly:Eroded": {
     "NAME": "侵蚀",
     "DESCRIPTIONS": [
       "在回合开始时，获得 #b",
       " 层 #y点穴 。(注: 每次给予侵蚀时刷新点穴层数)"
     ]
   },
-  "Guard": {
+  "Chtholly:Guard": {
     "NAME": "守护",
     "DESCRIPTIONS": [
       "本场战斗中获得的 #y失忆 都会转化为 #y金币 "
     ]
   },
-  "Unforgettable": {
+  "Chtholly:Unforgettable": {
     "NAME": "刻印",
     "DESCRIPTIONS": [
       "每次获取 #y失忆 时, 获得 #b",
       " 点 #y格挡 "
     ]
   },
-  "Magic_Increase": {
+  "Chtholly:Magic_Increase": {
     "NAME": "魔力增幅",
     "DESCRIPTIONS": [
       "你在每回合打出的第一张\"魔力系列\"牌将被打出两次。",
@@ -88,7 +88,7 @@
       " 张\"魔力系列\"牌将被打出两次。"
     ]
   },
-  "Magic_Focus": {
+  "Chtholly:Magic_Focus": {
     "NAME": "魔力专注",
     "DESCRIPTIONS": [
       "在你的回合开始时，得到 #b",
@@ -96,7 +96,7 @@
       " 张 #y专注 。"
     ]
   },
-  "Spin_Destiny": {
+  "Chtholly:Spin_Destiny": {
     "NAME": "扭转乾坤",
     "DESCRIPTIONS": [
       "每当你获得易伤时，获得 #b",
@@ -105,7 +105,7 @@
       " 点 #y力量 。"
     ]
   },
-  "Magic_Chain": {
+  "Chtholly:Magic_Chain": {
     "NAME": "魔力连锁",
     "DESCRIPTIONS": [
       "每当你抽到一张 #y魔力 牌，抽一张牌。",
@@ -113,7 +113,7 @@
       " 张牌。"
     ]
   },
-  "Magic_Impact": {
+  "Chtholly:Magic_Impact": {
     "NAME": "魔力冲击",
     "DESCRIPTIONS": [
       "失去生命时时对随机敌人造成 #b",

@@ -16,7 +16,7 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class Near_Death_Power extends AbstractPower {
-    public static final String POWER_ID = "Near_Death";
+    public static final String POWER_ID = "Chtholly:Near_Death";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -25,7 +25,7 @@ public class Near_Death_Power extends AbstractPower {
 
     public Near_Death_Power(AbstractCreature owner, int amount, boolean isSourceMonster) {
         this.name = NAME;
-        this.ID = "Near_Death";
+        this.ID = "Chtholly:Near_Death";
         this.owner = owner;
         this.amount = amount;
         this.updateDescription();
@@ -43,9 +43,9 @@ public class Near_Death_Power extends AbstractPower {
             this.justApplied = false;
         } else {
             if (this.amount == 0) {
-                this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Near_Death"));
+                this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Chtholly:Near_Death"));
             } else {
-                this.addToBot(new ReducePowerAction(this.owner, this.owner, "Near_Death", 1));
+                this.addToBot(new ReducePowerAction(this.owner, this.owner, "Chtholly:Near_Death", 1));
             }
 
         }
@@ -71,7 +71,7 @@ public class Near_Death_Power extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Near_Death");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Near_Death");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

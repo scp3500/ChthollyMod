@@ -18,8 +18,8 @@ import patches_cht.CardTagEnum;
 import power.Lose_Memory_Power;
 
 public class Magic_Flammability extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Flammability");
-    public static final String ID = "Magic_Flammability";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Flammability");
+    public static final String ID = "Chtholly:Magic_Flammability";
 
     public Magic_Flammability() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Flammability.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ENEMY);

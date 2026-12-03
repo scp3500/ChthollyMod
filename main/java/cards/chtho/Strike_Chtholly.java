@@ -19,14 +19,14 @@ import patches_cht.AbstractCardEnum;
  */
 public class Strike_Chtholly extends AbstractChthollyCard {
     //从.json文件中提取键名为Strike_Seles的信息
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Strike_Chtholly");
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Strike_Chtholly");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Chtholly/Strike.png";
     private static final int COST = 1;
     private static final int ATTACK_DMG = 6;
     private static final int UPGRADE_PLUS_DMG = 3;
-    public static final String ID = "Strike_Chtholly";
+    public static final String ID = "Chtholly:Strike_Chtholly";
     //调用父类的构造方法，传参为super(卡牌ID,卡牌名称，能量花费，卡牌描述，卡牌类型，卡牌颜色，卡牌稀有度，卡牌目标)
     public Strike_Chtholly() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.BASIC, CardTarget.ENEMY);

@@ -40,7 +40,7 @@ public class MyExhumeAction extends ExhumeAction {
         } else if (this.p.exhaustPile.isEmpty()) {
             this.isDone = true;
         } else if (this.p.exhaustPile.size() == 1) {
-            if ((this.p.exhaustPile.group.get(0)).cardID.equals("Exhume") || (this.p.exhaustPile.group.get(0)).cardID.equals("Rosemary_N")) {
+            if ((this.p.exhaustPile.group.get(0)).cardID.equals("Exhume") || (this.p.exhaustPile.group.get(0)).cardID.equals("Chtholly:Rosemary_N")) {
                 this.isDone = true;
             } else {
                 AbstractCard card = this.p.exhaustPile.getTopCard();
@@ -66,7 +66,7 @@ public class MyExhumeAction extends ExhumeAction {
 
             while (iterator.hasNext()) {
                 derp = iterator.next();
-                if (derp.cardID.equals("Exhume") || derp.cardID.equals("Rosemary_N")) {
+                if (derp.cardID.equals("Exhume") || derp.cardID.equals("Chtholly:Rosemary_N")) {
                     iterator.remove();
                     this.exhumes.add(derp);
                 }

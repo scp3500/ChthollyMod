@@ -11,13 +11,13 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class Magic_Out_Power extends AbstractPower {
-    private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings("Magic_Out");
-    public static final String POWER_ID = "Magic_Out";
+    private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Magic_Out");
+    public static final String POWER_ID = "Chtholly:Magic_Out";
     public static final String[] DESCRIPTIONS = powerStrings.DESCRIPTIONS;
 
     public Magic_Out_Power(AbstractCreature owner, int amount) {
         this.name = powerStrings.NAME;
-        this.ID = "Magic_Out";
+        this.ID = "Chtholly:Magic_Out";
         this.owner = owner;
         this.amount = amount;
         updateDescription();

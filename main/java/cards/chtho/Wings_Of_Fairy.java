@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.FlightPower_New;
 
 public class Wings_Of_Fairy extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Wings_Of_Fairy");
-    public static final String ID = "Wings_Of_Fairy";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Wings_Of_Fairy");
+    public static final String ID = "Chtholly:Wings_Of_Fairy";
     public int turnAmount = 0;
 
     public Wings_Of_Fairy() {

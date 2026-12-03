@@ -1,11 +1,11 @@
 {
-  "GuiltyPower": {
+  "Chtholly:GuiltyPower": {
     "NAME": "Guilty",
     "DESCRIPTIONS": [
       "Gain an equal number of levels of power, and add an equal number of wraiths to yourself at the end of your turn."
     ]
   },
-  "Fearless_Of_Death": {
+  "Chtholly:Fearless_Of_Death": {
     "NAME": "Fearless",
     "DESCRIPTIONS": [
       "For each #yAttack card played, draw #b",
@@ -15,36 +15,36 @@
       " HP"
     ]
   },
-  "Near_Death": {
+  "Chtholly:Near_Death": {
     "NAME": "Kill Intent",
     "DESCRIPTIONS": [
       "For each #yAttack card drawn, deals to all enemies #b",
       " damage , keep #b",
-      " turns," ,
+      " turns,",
       " turns,"
     ]
   },
-  "Lose_Memory": {
+  "Chtholly:Lose_Memory": {
     "NAME": "Lose memory",
     "DESCRIPTIONS": [
-      "Whenever you gain or lose #yLose-memory , if its tier is more than #b5, you gain #b2 #yLose-memory " ,
+      "Whenever you gain or lose #yLose-memory , if its tier is more than #b5, you gain #b2 #yLose-memory ",
       "When your #yLose-memory tier is no less than #b10, lose #b50% HP next turn."
     ]
   },
-  "Illusory_Ruckus": {
+  "Chtholly:Illusory_Ruckus": {
     "NAME": "Karmic",
     "DESCRIPTIONS": [
-      "#yAttacks cost #b0. Whenever you play a #yAttack, #yExhaust it." ,
+      "#yAttacks cost #b0. Whenever you play a #yAttack, #yExhaust it.",
       "Whenever you play a #yAttack , #yExhaust it."
     ]
   },
-  "EndTurnDeathPower_New": {
+  "Chtholly:EndTurnDeathPower_New": {
     "NAME": "Rebirth",
     "DESCRIPTIONS": [
       "Take #b50% damage at start of your turn."
     ]
   },
-  "Magic_Out": {
+  "Chtholly:Magic_Out": {
     "NAME": "Magic Out",
     "DESCRIPTIONS": [
       "At the beginning of your turn, gain #b",
@@ -54,33 +54,33 @@
       ","
     ]
   },
-  "The_Happiest": {
+  "Chtholly:The_Happiest": {
     "NAME": "immortal",
     "DESCRIPTIONS": [
       "Does not die from attack."
     ]
   },
-  "Eroded": {
+  "Chtholly:Eroded": {
     "NAME": "Eroded",
     "DESCRIPTIONS": [
       "At the start of the turn, gain #b",
       " Tier #y spotting , (Note: Refresh the dotted tier each time you give Erosion)"
     ]
   },
-  "Guard": {
+  "Chtholly:Guard": {
     "NAME": "guard",
     "DESCRIPTIONS": [
       "Any #y amnesia gained in this battle is converted to #y gold "
     ]
   },
-  "Unforgettable": {
+  "Chtholly:Unforgettable": {
     "NAME": "engraved",
     "DESCRIPTIONS": [
       "Each time you get #y amnesia, get #b",
       " point #y block "
     ]
   },
-  "Magic_Increase": {
+  "Chtholly:Magic_Increase": {
     "NAME": "Magic increase",
     "DESCRIPTIONS": [
       "The first \"Magic Series\" card you play each turn is played twice.",
@@ -88,32 +88,32 @@
       " \"Magic Series\" cards you play each turn are played twice."
     ]
   },
-  "Magic_Focus": {
+  "Chtholly:Magic_Focus": {
     "NAME": "Magic Focus",
     "DESCRIPTIONS": [
       "At the beginning of your turn, get #b",
-      " Chang #y focus ," ,
+      " Chang #y focus ,",
       " Zhang #y Focus ,"
     ]
   },
-  "Spin_Destiny": {
+  "Chtholly:Spin_Destiny": {
     "NAME": "Reverse Fate",
     "DESCRIPTIONS": [
       "Whenever you gain easy wounds, gain #b",
-      " point #y agility ," ,
+      " point #y agility ,",
       "Whenever you gain Weakness, gain #b",
       " points #y Strength ,"
     ]
   },
-  "Magic_Chain": {
+  "Chtholly:Magic_Chain": {
     "NAME": "Magic Chain",
     "DESCRIPTIONS": [
-      "Whenever you draw a #yMagic card, draw 1 card," ,
+      "Whenever you draw a #yMagic card, draw 1 card,",
       "Whenever you draw a #yMagic card, draw #b",
       " cards"
     ]
   },
-  "Magic_Impact": {
+  "Chtholly:Magic_Impact": {
     "NAME": "Magic Impact",
     "DESCRIPTIONS": [
       "deal #b",

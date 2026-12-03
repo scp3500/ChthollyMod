@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.Fearless_Of_Death_Power;
 
 public class Fearless_Of_Death extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Fearless_Of_Death");
-    public static final String ID = "Fearless_Of_Death";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Fearless_Of_Death");
+    public static final String ID = "Chtholly:Fearless_Of_Death";
 
     public Fearless_Of_Death() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Fearless_Of_Death.png", 2, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

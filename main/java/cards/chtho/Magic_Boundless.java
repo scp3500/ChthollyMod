@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Boundless extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Boundless");
-    public static final String ID = "Magic_Boundless";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Boundless");
+    public static final String ID = "Chtholly:Magic_Boundless";
 
     public Magic_Boundless() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Boundless.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF_AND_ENEMY);

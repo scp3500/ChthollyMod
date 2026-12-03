@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Rosemary_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Rosemary_N");
-    public static final String ID = "Rosemary_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Rosemary_N");
+    public static final String ID = "Chtholly:Rosemary_N";
 
     public Rosemary_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Rosemary_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);
@@ -30,8 +30,8 @@ public class Rosemary_N extends AbstractChthollyCard {
 
     public void onChoseThisOption() {
         AbstractPlayer p = AbstractDungeon.player;
-        if (p.getPower("Lose_Memory") != null && p.getPower("Lose_Memory").amount <= this.magicNumber) {
-            this.addToTop(new RemoveSpecificPowerAction(p, p, "Lose_Memory"));
+        if (p.getPower("Chtholly:Lose_Memory") != null && p.getPower("Chtholly:Lose_Memory").amount <= this.magicNumber) {
+            this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:Lose_Memory"));
         }else {
             addToBot(new ApplyPowerAction(p, p, new Lose_Memory_Power(p, -this.magicNumber), -this.magicNumber));
         }

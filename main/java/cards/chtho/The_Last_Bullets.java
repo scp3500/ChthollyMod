@@ -14,8 +14,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class The_Last_Bullets extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("The_Last_Bullets");
-    public static final String ID = "The_Last_Bullets";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:The_Last_Bullets");
+    public static final String ID = "Chtholly:The_Last_Bullets";
 
     public The_Last_Bullets() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/The_Last_Bullets.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.ENEMY);

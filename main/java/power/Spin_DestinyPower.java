@@ -14,14 +14,14 @@ import com.megacrit.cardcrawl.powers.DexterityPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
 
 public class Spin_DestinyPower extends AbstractPower implements CloneablePowerInterface, OnReceivePowerPower {
-    public static final String POWER_ID = "Spin_Destiny";
+    public static final String POWER_ID = "Chtholly:Spin_Destiny";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
 
     public Spin_DestinyPower(AbstractCreature owner, int strAmt) {
         this.name = NAME;
-        this.ID = "Spin_Destiny";
+        this.ID = "Chtholly:Spin_Destiny";
         this.owner = owner;
         this.amount = strAmt;
         this.updateDescription();
@@ -52,7 +52,7 @@ public class Spin_DestinyPower extends AbstractPower implements CloneablePowerIn
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Spin_Destiny");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Spin_Destiny");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

@@ -14,8 +14,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Remained_Image extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Remained_Image");
-    public static final String ID = "Remained_Image";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Remained_Image");
+    public static final String ID = "Chtholly:Remained_Image";
 
     public Remained_Image() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Remained_Image.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ENEMY);

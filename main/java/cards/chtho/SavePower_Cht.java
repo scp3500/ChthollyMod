@@ -18,11 +18,11 @@ import com.megacrit.cardcrawl.vfx.combat.FlameBarrierEffect;
 
 
 public class SavePower_Cht extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("SavePower_Cht");
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:SavePower_Cht");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
     private static final int COST = 0;
-    public static final String ID = "SavePower_Cht";
+    public static final String ID = "Chtholly:SavePower_Cht";
     public static final String IMG_PATH = "img/cards_Chtholly/SavePower_Cht.png";
 
     //调用父类的构造方法，传参为super(卡牌ID,卡牌名称，能量花费，卡牌描述，卡牌类型，卡牌颜色，卡牌稀有度，卡牌目标)

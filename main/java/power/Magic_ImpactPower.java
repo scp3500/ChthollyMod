@@ -18,7 +18,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import patches_cht.CardTagEnum;
 
 public class Magic_ImpactPower extends AbstractPower {
-    public static final String POWER_ID = "Magic_Impact";
+    public static final String POWER_ID = "Chtholly:Magic_Impact";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -28,7 +28,7 @@ public class Magic_ImpactPower extends AbstractPower {
 
     public Magic_ImpactPower(AbstractCreature owner, int amount) {
         this.name = NAME;
-        this.ID = "Magic_Impact";
+        this.ID = "Chtholly:Magic_Impact";
         this.owner = owner;
         this.amount = amount;
         this.updateDescription();
@@ -60,12 +60,12 @@ public class Magic_ImpactPower extends AbstractPower {
         if (this.count != 0){
             addToTop((AbstractGameAction) new DamageAction(m, new DamageInfo(this.owner, this.count * 3, DamageInfo.DamageType.THORNS), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL, true));
         }
-        this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Magic_Impact"));
+        this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Chtholly:Magic_Impact"));
         return damageAmount;
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Magic_Impact");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Magic_Impact");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

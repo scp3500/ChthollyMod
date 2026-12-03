@@ -21,8 +21,8 @@ import patches_cht.AbstractCardEnum;
 import power.Illusory_Ruckus_Power;
 
 public class Illusory_Ruckus extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Illusory_Ruckus");
-    public static final String ID = "Illusory_Ruckus";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Illusory_Ruckus");
+    public static final String ID = "Chtholly:Illusory_Ruckus";
 
     public Illusory_Ruckus() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Illusory_Ruckus.png", 3, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);
@@ -39,7 +39,7 @@ public class Illusory_Ruckus extends AbstractChthollyCard {
 
         boolean powerExists = false;
         for (AbstractPower pow : p.powers) {
-            if (pow.ID.equals("Illusory_Ruckus")) {
+            if (pow.ID.equals("Chtholly:Illusory_Ruckus")) {
                 powerExists = true;
                 break;
             }

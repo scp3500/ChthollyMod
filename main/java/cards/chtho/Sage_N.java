@@ -16,8 +16,8 @@ import com.megacrit.cardcrawl.powers.StrengthPower;
 import patches_cht.AbstractCardEnum;
 
 public class Sage_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Sage_N");
-    public static final String ID = "Sage_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Sage_N");
+    public static final String ID = "Chtholly:Sage_N";
 
     public Sage_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Sage_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

@@ -1,0 +1,11 @@
+*.jar
+target/
+out/
+build/
+.idea/
+*.iml
+*.class
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

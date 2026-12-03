@@ -13,8 +13,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Alert_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Alert_N");
-    public static final String ID = "Alert_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Alert_N");
+    public static final String ID = "Chtholly:Alert_N";
 
     public Alert_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Alert_N.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.ENEMY);
@@ -25,8 +25,8 @@ public class Alert_N extends AbstractChthollyCard {
 
     public void applyPowers() {
         int realBaseDamage = this.baseDamage;
-        if (AbstractDungeon.player.getPower("Lose_Memory") != null) {
-            this.baseMagicNumber = AbstractDungeon.player.getPower("Lose_Memory").amount;
+        if (AbstractDungeon.player.getPower("Chtholly:Lose_Memory") != null) {
+            this.baseMagicNumber = AbstractDungeon.player.getPower("Chtholly:Lose_Memory").amount;
         }
         this.baseDamage += this.baseMagicNumber;
         super.applyPowers();
@@ -35,8 +35,8 @@ public class Alert_N extends AbstractChthollyCard {
     }
 
     public void calculateCardDamage(AbstractMonster mo) {
-        if (AbstractDungeon.player.getPower("Lose_Memory") != null) {
-            this.baseMagicNumber = AbstractDungeon.player.getPower("Lose_Memory").amount;
+        if (AbstractDungeon.player.getPower("Chtholly:Lose_Memory") != null) {
+            this.baseMagicNumber = AbstractDungeon.player.getPower("Chtholly:Lose_Memory").amount;
         }
         int realBaseDamage = this.baseDamage;
         this.baseDamage += this.baseMagicNumber;

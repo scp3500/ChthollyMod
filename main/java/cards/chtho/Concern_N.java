@@ -16,8 +16,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Concern_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Concern_N");
-    public static final String ID = "Concern_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Concern_N");
+    public static final String ID = "Chtholly:Concern_N";
 
     public Concern_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Concern_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

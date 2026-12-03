@@ -19,7 +19,7 @@ import power.Lose_Memory_Power;
  * 备注: 初始遗物（面向对象入门）
  */
 public class C_Plus extends CustomRelic {
-    public static final String ID = "C_Plus";
+    public static final String ID = "Chtholly:C_Plus";
     private static final String IMG = "img/relics_Chtholly/C_Plus.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/C_Plus.png";
 
@@ -29,7 +29,7 @@ public class C_Plus extends CustomRelic {
     }
 
     public void obtain() {
-        if (AbstractDungeon.player.hasRelic("C_Se")) {
+        if (AbstractDungeon.player.hasRelic("Chtholly:C_Se")) {
             this.instantObtain(AbstractDungeon.player, 0, false);
         } else {
             super.obtain();

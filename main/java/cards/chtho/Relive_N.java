@@ -12,8 +12,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Relive_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Relive_N");
-    public static final String ID = "Relive_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Relive_N");
+    public static final String ID = "Chtholly:Relive_N";
 
     public Relive_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Relive_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);
@@ -23,13 +23,13 @@ public class Relive_N extends AbstractChthollyCard {
     }
 
     public void use(AbstractPlayer p, AbstractMonster m) {
-        if (p.getPower("Lose_Memory") != null) {
-            p.increaseMaxHp(p.getPower("Lose_Memory").amount / 2, false);
-            this.addToTop(new RemoveSpecificPowerAction(p, p, "Lose_Memory"));
+        if (p.getPower("Chtholly:Lose_Memory") != null) {
+            p.increaseMaxHp(p.getPower("Chtholly:Lose_Memory").amount / 2, false);
+            this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:Lose_Memory"));
             p.img = ImageMaster.loadImage(chtholly.SELES_STAND);
         }
-        if (p.getPower("EndTurnDeathPower_New") != null) {
-            this.addToTop(new RemoveSpecificPowerAction(p, p, "EndTurnDeathPower_New"));
+        if (p.getPower("Chtholly:EndTurnDeathPower_New") != null) {
+            this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:EndTurnDeathPower_New"));
         }
     }
 

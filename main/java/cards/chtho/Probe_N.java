@@ -14,8 +14,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Probe_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Probe_N");
-    public static final String ID = "Probe_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Probe_N");
+    public static final String ID = "Chtholly:Probe_N";
 
     public Probe_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Probe_N.png", 0, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ENEMY);

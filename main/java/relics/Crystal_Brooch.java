@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
 
 public class Crystal_Brooch extends CustomRelic {
-    public static final String ID = "Crystal_Brooch";
+    public static final String ID = "Chtholly:Crystal_Brooch";
     private static final String IMG = "img/relics_Chtholly/Crystal_Brooch.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/Crystal_Brooch.png";
 

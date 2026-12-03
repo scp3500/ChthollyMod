@@ -15,8 +15,8 @@ import patches_cht.AbstractCardEnum;
 import power.Near_Death_Power;
 
 public class Endure_Eve extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Endure_Eve");
-    public static final String ID = "Endure_Eve";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Endure_Eve");
+    public static final String ID = "Chtholly:Endure_Eve";
 
     public Endure_Eve() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Endure_Eve.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);

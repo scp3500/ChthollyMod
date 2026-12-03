@@ -19,8 +19,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Selfless_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Selfless_N");
-    public static final String ID = "Selfless_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Selfless_N");
+    public static final String ID = "Chtholly:Selfless_N";
     public static final int NUM = 3;
 
     public Selfless_N() {

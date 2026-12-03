@@ -10,14 +10,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class Illusory_Ruckus_Power extends AbstractPower {
-    public static final String POWER_ID = "Illusory_Ruckus";
+    public static final String POWER_ID = "Chtholly:Illusory_Ruckus";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
 
     public Illusory_Ruckus_Power(AbstractCreature owner) {
         this.name = NAME;
-        this.ID = "Illusory_Ruckus";
+        this.ID = "Chtholly:Illusory_Ruckus";
         this.owner = owner;
         this.amount = -1;
         this.description = DESCRIPTIONS[0];
@@ -44,7 +44,7 @@ public class Illusory_Ruckus_Power extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Illusory_Ruckus");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Illusory_Ruckus");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }

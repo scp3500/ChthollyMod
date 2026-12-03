@@ -15,8 +15,8 @@ import com.megacrit.cardcrawl.powers.MetallicizePower;
 import patches_cht.AbstractCardEnum;
 
 public class Fully_Armed extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Fully_Armed");
-    public static final String ID = "Fully_Armed";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Fully_Armed");
+    public static final String ID = "Chtholly:Fully_Armed";
 
     public Fully_Armed() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Fully_Armed.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

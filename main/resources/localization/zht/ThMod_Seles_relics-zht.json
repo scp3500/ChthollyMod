@@ -1,19 +1,19 @@
 {
-  "C_Se": {
+  "Chtholly:C_Se": {
     "NAME": "瑟尼歐尼斯",
     "FLAVOR": "極位古聖劍之一, 它由特殊護符按特定順序連接而成的, 需要使用CF896C的方式進行保養。",
     "DESCRIPTIONS": [
       "每打出 #b3 张 #y技能牌 , 獲得 #b4 點 #y格擋 , 戰鬥開始時獲得 #b2 層 #y失憶 。"
     ]
   },
-  "Crystal_Brooch": {
+  "Chtholly:Crystal_Brooch": {
     "NAME": "水晶胸針",
     "FLAVOR": "姐姐贈予珂朵莉的胸針, 同時也見證了珂朵莉與威廉最初的回憶。",
     "DESCRIPTIONS": [
       "你在每回合第一次獲得 #y失憶 時，獲得 [E] 。"
     ]
   },
-  "Grimoire": {
+  "Chtholly:Grimoire": {
     "NAME": "魔導書",
     "FLAVOR": "某個時期人類留下的魔法書籍的複製品。",
     "DESCRIPTIONS": [
@@ -21,14 +21,14 @@
       "選擇3張牌 "
     ]
   },
-  "C_Plus": {
+  "Chtholly:C_Plus": {
     "NAME": "瑟尼歐尼斯(已調整)",
     "FLAVOR": "被威廉調整後的瑟尼歐尼斯。",
     "DESCRIPTIONS": [
       "每打出 #b2 張 #y技能牌 , 獲得 #b4 點 #y格擋 , 戰鬥開始時獲得 #b4 層 #y失憶 。"
     ]
   },
-  "TinyHouse_New": {
+  "Chtholly:TinyHouse_New": {
     "NAME": "小屋子",
     "FLAVOR": "「一項近乎完美的微縮化工程。這是我至今最優秀的作品，但仍然遠遠不夠。」——建築師",
     "DESCRIPTIONS": [
@@ -39,14 +39,14 @@
       "選擇1張牌移除。"
     ]
   },
-  "GreyHat": {
+  "Chtholly:GreyHat": {
     "NAME": "灰色禮帽",
     "FLAVOR": "「佩戴君賜之物,內心寧靜治愈。縱遭猛虎怒猙,亦能不懼妖邪。」——珂朵莉",
     "DESCRIPTIONS": [
       "在戰鬥中回復生命時, 獲得等量的 #y格擋 。"
     ]
   },
-  "Tailsman_Yellow": {
+  "Chtholly:Tailsman_Yellow": {
     "NAME": "Test",
     "FLAVOR": "Test",
     "DESCRIPTIONS": [

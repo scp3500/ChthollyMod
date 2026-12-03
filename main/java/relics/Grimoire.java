@@ -14,7 +14,7 @@ import util.Cht_Helper;
 import java.util.ArrayList;
 
 public class Grimoire extends CustomRelic {
-    public static final String ID = "Grimoire";
+    public static final String ID = "Chtholly:Grimoire";
     private static final String IMG = "img/relics_Chtholly/Grimoire.png";
     private static final String IMG_OTL = "img/relics_Chtholly/outline/Grimoire.png";
     private boolean cardsSelected = true;

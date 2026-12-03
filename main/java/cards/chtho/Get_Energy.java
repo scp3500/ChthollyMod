@@ -16,8 +16,8 @@ import patches_cht.CardTagEnum;
 import power.Lose_Memory_Power;
 
 public class Get_Energy extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Get_Energy");
-    public static final String ID = "Get_Energy";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Get_Energy");
+    public static final String ID = "Chtholly:Get_Energy";
 
     public Get_Energy() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Get_Energy.png", 0, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

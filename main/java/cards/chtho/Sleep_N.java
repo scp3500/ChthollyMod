@@ -14,8 +14,8 @@ import patches_cht.AbstractCardEnum;
 import power.Near_Death_Power;
 
 public class Sleep_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Sleep_N");
-    public static final String ID = "Sleep_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Sleep_N");
+    public static final String ID = "Chtholly:Sleep_N";
 
     public Sleep_N() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Sleep_N.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

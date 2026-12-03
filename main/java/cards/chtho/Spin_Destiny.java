@@ -15,8 +15,8 @@ import patches_cht.AbstractCardEnum;
 import power.Spin_DestinyPower;
 
 public class Spin_Destiny extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Spin_Destiny");
-    public static final String ID = "Spin_Destiny";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Spin_Destiny");
+    public static final String ID = "Chtholly:Spin_Destiny";
 
     public Spin_Destiny() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Spin_Destiny.png", 1, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

@@ -12,14 +12,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 public class Printf_Cht extends AbstractChthollyCard {
     //从.json文件中提取键名为Strike_Seles的信息
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Printf_Cht");
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Printf_Cht");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Chtholly/Printf_Cht.png";
     private static final int COST = 2;
     private static final int ATTACK_DMG = 14;
     private static final int UPGRADE_PLUS_DMG = 3;
-    public static final String ID = "Printf_Cht";
+    public static final String ID = "Chtholly:Printf_Cht";
     //调用父类的构造方法，传参为super(卡牌ID,卡牌名称，能量花费，卡牌描述，卡牌类型，卡牌颜色，卡牌稀有度，卡牌目标)
     public Printf_Cht() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ALL_ENEMY);

@@ -6,8 +6,9 @@
   ],
   "description": "纵使日薄西山, 即使看不见未来, 此时此刻的光辉, 盼君勿忘。",
   "dependencies": [
-    "basemod"
+    "basemod",
+    "stslib"
   ],
-  "version": "0.0.2",
+  "version": "0.0.3",
   "sts_version": "07-24-2023"
 }

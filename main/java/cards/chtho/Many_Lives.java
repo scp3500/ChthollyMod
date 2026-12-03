@@ -10,8 +10,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Many_Lives extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Many_Lives");
-    public static final String ID = "Many_Lives";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Many_Lives");
+    public static final String ID = "Chtholly:Many_Lives";
 
     public Many_Lives() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Many_Lives.png", 1, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

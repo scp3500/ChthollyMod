@@ -15,8 +15,8 @@ import patches_cht.CardTagEnum;
 import power.Magic_Out_Power;
 
 public class Magic_Out extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Out");
-    public static final String ID = "Magic_Out";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Out");
+    public static final String ID = "Chtholly:Magic_Out";
 
     public Magic_Out() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Out.png", 1, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);

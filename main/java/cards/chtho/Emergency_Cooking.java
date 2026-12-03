@@ -13,8 +13,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import patches_cht.AbstractCardEnum;
 
 public class Emergency_Cooking extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Emergency_Cooking");
-    public static final String ID = "Emergency_Cooking";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Emergency_Cooking");
+    public static final String ID = "Chtholly:Emergency_Cooking";
 
     public Emergency_Cooking() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Emergency_Cooking.png", 0, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF);

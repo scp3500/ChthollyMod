@@ -18,8 +18,8 @@ import patches_cht.AbstractCardEnum;
 import java.util.ArrayList;
 
 public class Ow_Forces extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Ow_Forces");
-    public static final String ID = "Ow_Forces";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Ow_Forces");
+    public static final String ID = "Chtholly:Ow_Forces";
 
     public Ow_Forces() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Ow_Forces.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

@@ -19,8 +19,8 @@ import power.Lose_Memory_Power;
 import java.util.ArrayList;
 
 public class Memory_Erosion extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Memory_Erosion");
-    public static final String ID = "Memory_Erosion";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Memory_Erosion");
+    public static final String ID = "Chtholly:Memory_Erosion";
 
     public Memory_Erosion() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Memory_Erosion.png", 1, cardStrings.DESCRIPTION, CardType.SKILL, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.ENEMY);

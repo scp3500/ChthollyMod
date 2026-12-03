@@ -16,8 +16,8 @@ import power.Fearless_Of_Death_Power;
 import power.Lose_Memory_Power;
 
 public class Thyme_N extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Thyme_N");
-    public static final String ID = "Thyme_N";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Thyme_N");
+    public static final String ID = "Chtholly:Thyme_N";
     public static final int NUM = 1;
 
     public Thyme_N() {

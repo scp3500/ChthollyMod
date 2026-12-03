@@ -15,8 +15,8 @@ import patches_cht.CardTagEnum;
 import power.Magic_IncreasePower;
 
 public class Magic_Increase extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Increase");
-    public static final String ID = "Magic_Increase";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Increase");
+    public static final String ID = "Chtholly:Magic_Increase";
 
     public Magic_Increase() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Increase.png", 2, cardStrings.DESCRIPTION, CardType.POWER, AbstractCardEnum.Chtho_COLOR, CardRarity.RARE, CardTarget.SELF);

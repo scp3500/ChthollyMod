@@ -1,19 +1,19 @@
 {
-  "PracticePotion": {
+  "Chtholly:PracticePotion": {
     "NAME": "训练药水",
     "DESCRIPTIONS": [
       "升级 #b1 张随机牌",
       "升级 #b2 张随机牌"
     ]
   },
-  "TrendsPotion": {
+  "Chtholly:TrendsPotion": {
     "NAME": "动态记忆",
     "DESCRIPTIONS": [
       "获得或失去  #b4 层 #y失忆 。",
       "获得或失去  #b8 层 #y失忆 。"
     ]
   },
-  "MagicPotion": {
+  "Chtholly:MagicPotion": {
     "NAME": "魔力药水",
     "DESCRIPTIONS": [
       "从 #b3 张随机魔力牌中选择 #b1 张加入你的手牌。这张牌在本回合耗能变为 #b0 。",

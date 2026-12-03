@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Reminiscing_Past extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Reminiscing_Past");
-    public static final String ID = "Reminiscing_Past";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Reminiscing_Past");
+    public static final String ID = "Chtholly:Reminiscing_Past";
 
     public Reminiscing_Past() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Reminiscing_Past.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.SELF_AND_ENEMY);
@@ -29,8 +29,8 @@ public class Reminiscing_Past extends AbstractChthollyCard {
 
     public void use(AbstractPlayer p, AbstractMonster m) {
         addToBot((AbstractGameAction) new DamageAction((AbstractCreature) m, new DamageInfo((AbstractCreature) p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HEAVY));
-        if (p.getPower("Lose_Memory") != null && p.getPower("Lose_Memory").amount <= this.magicNumber) {
-            this.addToTop(new RemoveSpecificPowerAction(p, p, "Lose_Memory"));
+        if (p.getPower("Chtholly:Lose_Memory") != null && p.getPower("Chtholly:Lose_Memory").amount <= this.magicNumber) {
+            this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:Lose_Memory"));
         }else {
             addToBot((AbstractGameAction) new ApplyPowerAction((AbstractCreature) p, (AbstractCreature) p, (AbstractPower) new Lose_Memory_Power((AbstractCreature) p, -this.magicNumber), -this.magicNumber));
         }

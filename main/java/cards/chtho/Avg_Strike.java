@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import power.Lose_Memory_Power;
 
 public class Avg_Strike extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Avg_Strike");
-    public static final String ID = "Avg_Strike";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Avg_Strike");
+    public static final String ID = "Chtholly:Avg_Strike";
 
     public Avg_Strike() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Avg_Strike.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.UNCOMMON, CardTarget.SELF_AND_ENEMY);

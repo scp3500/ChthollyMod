@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Hash extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Hash");
-    public static final String ID = "Magic_Hash";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Hash");
+    public static final String ID = "Chtholly:Magic_Hash";
 
     public Magic_Hash() {
         super(ID, cardStrings.NAME, "img/cards_Chtholly/Magic_Hash.png", 1, cardStrings.DESCRIPTION, CardType.ATTACK, AbstractCardEnum.Chtho_COLOR, CardRarity.COMMON, CardTarget.ENEMY);

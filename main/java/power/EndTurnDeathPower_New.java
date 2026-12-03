@@ -13,12 +13,12 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.vfx.combat.LightningEffect;
 
 public class EndTurnDeathPower_New extends AbstractPower{
-    public static final String POWER_ID = "EndTurnDeathPower_New";
+    public static final String POWER_ID = "Chtholly:EndTurnDeathPower_New";
     private static final PowerStrings powerStrings;
 
     public EndTurnDeathPower_New(AbstractCreature owner) {
         this.name = powerStrings.NAME;
-        this.ID = "EndTurnDeathPower_New";
+        this.ID = "Chtholly:EndTurnDeathPower_New";
         this.owner = owner;
         this.amount = -1;
         this.updateDescription();
@@ -33,15 +33,15 @@ public class EndTurnDeathPower_New extends AbstractPower{
         float HP = AbstractDungeon.player.currentHealth * 0.5F;
         this.flash();
         this.addToBot(new VFXAction(new LightningEffect(this.owner.hb.cX, this.owner.hb.cY)));
-        if (this.owner.getPower("The_Happiest") != null && this.owner.currentHealth <= HP) {
+        if (this.owner.getPower("Chtholly:The_Happiest") != null && this.owner.currentHealth <= HP) {
             this.addToBot(new LoseHPAction(this.owner, this.owner, 0));
         } else {
             this.addToBot(new LoseHPAction(this.owner, this.owner, (int) HP));
         }
-        this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "EndTurnDeathPower_New"));
+        this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, "Chtholly:EndTurnDeathPower_New"));
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("EndTurnDeathPower_New");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:EndTurnDeathPower_New");
     }
 }

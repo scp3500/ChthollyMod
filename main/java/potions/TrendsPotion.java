@@ -15,13 +15,13 @@ import com.megacrit.cardcrawl.potions.AbstractPotion;
 import java.util.ArrayList;
 
 public class TrendsPotion extends AbstractPotion{
-    public static final String POTION_ID = "TrendsPotion";
+    public static final String POTION_ID = "Chtholly:TrendsPotion";
     private static final PotionStrings potionStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
 
     public TrendsPotion() {
-        super(NAME, "TrendsPotion", AbstractPotion.PotionRarity.COMMON, PotionSize.HEART, PotionColor.WEAK);
+        super(NAME, "Chtholly:TrendsPotion", AbstractPotion.PotionRarity.COMMON, PotionSize.HEART, PotionColor.WEAK);
         this.potency = this.getPotency();
         this.isThrown = false;
         if (AbstractDungeon.player != null && AbstractDungeon.player.hasRelic("SacredBark")) {
@@ -60,7 +60,7 @@ public class TrendsPotion extends AbstractPotion{
         return new TrendsPotion();
     }
     static {
-        potionStrings = CardCrawlGame.languagePack.getPotionString("TrendsPotion");
+        potionStrings = CardCrawlGame.languagePack.getPotionString("Chtholly:TrendsPotion");
         NAME = potionStrings.NAME;
         DESCRIPTIONS = potionStrings.DESCRIPTIONS;
     }

@@ -17,8 +17,8 @@ import patches_cht.AbstractCardEnum;
 import patches_cht.CardTagEnum;
 
 public class Magic_Freely extends AbstractChthollyCard {
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Magic_Freely");
-    public static final String ID = "Magic_Freely";
+    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Chtholly:Magic_Freely");
+    public static final String ID = "Chtholly:Magic_Freely";
     public int num1 = 1;
     public int num2 = 2;
 
@@ -34,13 +34,13 @@ public class Magic_Freely extends AbstractChthollyCard {
             this.num1 = 2;
             this.num2 = 1;
         }
-        if (p.getPower("Lose_Memory") == null) {
+        if (p.getPower("Chtholly:Lose_Memory") == null) {
             applyEffect(this.num1,m);
         }
-        if (p.getPower("Lose_Memory") != null && p.getPower("Lose_Memory").amount % 2 == 0) {
+        if (p.getPower("Chtholly:Lose_Memory") != null && p.getPower("Chtholly:Lose_Memory").amount % 2 == 0) {
             applyEffect(this.num1,m);
         }
-        if (p.getPower("Lose_Memory") != null && p.getPower("Lose_Memory").amount % 2 == 1) {
+        if (p.getPower("Chtholly:Lose_Memory") != null && p.getPower("Chtholly:Lose_Memory").amount % 2 == 1) {
             applyEffect(this.num2,m);
         }
     }

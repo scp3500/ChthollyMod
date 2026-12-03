@@ -11,7 +11,7 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 public class Fearless_Of_Death_Power extends AbstractPower {
-    public static final String POWER_ID = "Fearless_Of_Death";
+    public static final String POWER_ID = "Chtholly:Fearless_Of_Death";
     private static final PowerStrings powerStrings;
     public static final String NAME;
     public static final String[] DESCRIPTIONS;
@@ -19,7 +19,7 @@ public class Fearless_Of_Death_Power extends AbstractPower {
 
     public Fearless_Of_Death_Power(AbstractCreature owner, int drawAmount) {
         this.name = NAME;
-        this.ID = "Fearless_Of_Death";
+        this.ID = "Chtholly:Fearless_Of_Death";
         this.owner = owner;
         this.amount = drawAmount;
         this.updateDescription();
@@ -49,7 +49,7 @@ public class Fearless_Of_Death_Power extends AbstractPower {
 
     public void atStartOfTurnPostDraw() {
         this.flash();
-        if (this.owner.getPower("The_Happiest") != null && this.owner.currentHealth <= lose_HP) {
+        if (this.owner.getPower("Chtholly:The_Happiest") != null && this.owner.currentHealth <= lose_HP) {
             this.addToBot((AbstractGameAction) new LoseHPAction(this.owner, this.owner, 0));
         } else {
             this.addToBot((AbstractGameAction) new LoseHPAction(this.owner, this.owner, lose_HP));
@@ -57,7 +57,7 @@ public class Fearless_Of_Death_Power extends AbstractPower {
     }
 
     static {
-        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Fearless_Of_Death");
+        powerStrings = CardCrawlGame.languagePack.getPowerStrings("Chtholly:Fearless_Of_Death");
         NAME = powerStrings.NAME;
         DESCRIPTIONS = powerStrings.DESCRIPTIONS;
     }
