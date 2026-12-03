@@ -2,13 +2,10 @@ package characters;
 
 import basemod.abstracts.CustomPlayer;
 import cards.chtho.Combo_Attack;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
+import com.esotericsoftware.spine.AnimationState;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -34,15 +31,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class chtholly extends CustomPlayer {
-    // 初始能量
     private static final int ENERGY_PER_TURN = 3;
-    // 篝火背影、死亡立绘、三阶段站立立绘
+
     private static final String SELES_SHOULDER_2 = "img/char_Chtholly/shoulder2.png";
     private static final String SELES_SHOULDER_1 = "img/char_Chtholly/shoulder1.png";
     private static final String SELES_CORPSE = "img/char_Chtholly/fallen.png";
     public static final String SELES_STAND = "img/char_Chtholly/Sele_1.png";
     public static final String SELES_STAND_Mid = "img/char_Chtholly/Sele_2.png";
     public static final String SELES_STAND_End = "img/char_Chtholly/Sele_3.png";
+
+    private static final String SPINE_ATLAS = "img/char_Chtholly/chtholly.atlas";
+    private static final String SPINE_JSON = "img/char_Chtholly/chtholly.json";
+
+    public static final String SKIN_BLUE = "blue";
+    public static final String SKIN_MID = "mid";
+    public static final String SKIN_RED = "red";
 
     private static final String[] ORB_TEXTURES = new String[] {
             "img/UI_Chtholly/EPanel/layer5.png", "img/UI_Chtholly/EPanel/layer4.png",
@@ -65,29 +68,14 @@ public class chtholly extends CustomPlayer {
 
     public static final Color SILVER = CardHelper.getColor(200, 200, 200);
 
-    // 程序化整图微动态参数（零拆件无接缝）
-    private static final float ATTACK_ANIM_DUR = 0.34F;
-    private static final float CAST_ANIM_DUR = 0.28F;
-    private static final float HIT_ANIM_DUR = 0.28F;
-    private static final float CROSSFADE_DUR = 0.45F;
-
-    private float idleTimer = 0.0F;
-    private float attackTimer = 0.0F;
-    private float castTimer = 0.0F;
-    private float hitTimer = 0.0F;
-
-    // 失忆切立绘时的交叉淡入淡出状态
-    private Texture lastRenderedImg = null;
-    private Texture fadeFromImg = null;
-    private float crossfadeTimer = 0.0F;
-    private final Color renderColor = new Color(1.0F, 1.0F, 1.0F, 1.0F);
+    private String currentSkin = SKIN_BLUE;
 
     public chtholly(String name) {
         super(name, ThmodClassEnum.Seles_CLASS, ORB_TEXTURES, ORB_VFX, LAYER_SPEED, null, null);
         this.dialogX = this.drawX + 0.0F * Settings.scale;
         this.dialogY = this.drawY + 220.0F * Settings.scale;
         initializeClass(
-                SELES_STAND,
+                null,
                 SELES_SHOULDER_2,
                 SELES_SHOULDER_1,
                 SELES_CORPSE,
@@ -95,31 +83,62 @@ public class chtholly extends CustomPlayer {
                 0.0F, 5.0F, 240.0F, 300.0F,
                 new EnergyManager(ENERGY_PER_TURN)
         );
-        this.lastRenderedImg = this.img;
+        this.loadAnimation(SPINE_ATLAS, SPINE_JSON, 1.0F);
+        this.stateData.setDefaultMix(0.15F);
+        setHairStage(SKIN_BLUE);
+        AnimationState.TrackEntry e = this.state.setAnimation(0, "idle", true);
+        e.setTime(e.getEndTime() * MathUtils.random());
+        e.setTimeScale(1.0F);
+    }
+
+    /**
+     * Switch Spine hair/eye skin ("blue" / "mid" / "red") seamlessly mid-animation.
+     */
+    public void setHairStage(String skinName) {
+        if (skinName == null || skinName.equals(this.currentSkin) && this.skeleton != null && this.skeleton.getSkin() != null) {
+            return;
+        }
+        this.currentSkin = skinName;
+        if (this.skeleton != null) {
+            this.skeleton.setSkin(skinName);
+            this.skeleton.setSlotsToSetupPose();
+        } else {
+            if (SKIN_RED.equals(skinName)) {
+                this.img = Cht_Helper.getTexture(SELES_STAND_End);
+            } else if (SKIN_MID.equals(skinName)) {
+                this.img = Cht_Helper.getTexture(SELES_STAND_Mid);
+            } else {
+                this.img = Cht_Helper.getTexture(SELES_STAND);
+            }
+        }
+    }
+
+    private void playOneShotAnimation(String animName) {
+        if (this.state != null) {
+            this.state.setAnimation(0, animName, false);
+            this.state.addAnimation(0, "idle", true, 0.0F);
+        }
     }
 
     @Override
     public void applyPreCombatLogic() {
         super.applyPreCombatLogic();
-        this.img = Cht_Helper.getTexture(chtholly.SELES_STAND);
-        this.lastRenderedImg = this.img;
-        this.fadeFromImg = null;
-        this.crossfadeTimer = 0.0F;
-        this.attackTimer = 0.0F;
-        this.castTimer = 0.0F;
-        this.hitTimer = 0.0F;
+        setHairStage(SKIN_BLUE);
+        if (this.state != null) {
+            this.state.setAnimation(0, "idle", true);
+        }
     }
 
     @Override
     public void useFastAttackAnimation() {
         super.useFastAttackAnimation();
-        this.attackTimer = ATTACK_ANIM_DUR;
+        playOneShotAnimation("attack");
     }
 
     @Override
     public void useSlowAttackAnimation() {
         super.useSlowAttackAnimation();
-        this.attackTimer = ATTACK_ANIM_DUR;
+        playOneShotAnimation("attack");
     }
 
     @Override
@@ -127,9 +146,9 @@ public class chtholly extends CustomPlayer {
         super.useCard(c, monster, energyOnUse);
         if (c != null) {
             if (c.type == AbstractCard.CardType.ATTACK) {
-                this.attackTimer = ATTACK_ANIM_DUR;
+                playOneShotAnimation("attack");
             } else if (c.type == AbstractCard.CardType.SKILL || c.type == AbstractCard.CardType.POWER) {
-                this.castTimer = CAST_ANIM_DUR;
+                playOneShotAnimation("skill");
             }
         }
     }
@@ -138,140 +157,8 @@ public class chtholly extends CustomPlayer {
     public void damage(DamageInfo info) {
         super.damage(info);
         if (this.lastDamageTaken > 0) {
-            this.hitTimer = HIT_ANIM_DUR;
+            playOneShotAnimation("hit");
         }
-    }
-
-    @Override
-    public void renderPlayerImage(SpriteBatch sb) {
-        if (this.img == null) {
-            super.renderPlayerImage(sb);
-            return;
-        }
-
-        float dt = Gdx.graphics.getDeltaTime();
-        this.idleTimer += dt;
-
-        // 检测立绘变化（如失忆阶段切换），触发平滑交叉淡入淡出
-        if (this.lastRenderedImg != null && this.lastRenderedImg != this.img) {
-            this.fadeFromImg = this.lastRenderedImg;
-            this.crossfadeTimer = CROSSFADE_DUR;
-            this.castTimer = Math.max(this.castTimer, CAST_ANIM_DUR * 0.7F);
-        }
-        this.lastRenderedImg = this.img;
-
-        if (this.attackTimer > 0.0F) {
-            this.attackTimer = Math.max(0.0F, this.attackTimer - dt);
-        }
-        if (this.castTimer > 0.0F) {
-            this.castTimer = Math.max(0.0F, this.castTimer - dt);
-        }
-        if (this.hitTimer > 0.0F) {
-            this.hitTimer = Math.max(0.0F, this.hitTimer - dt);
-        }
-        if (this.crossfadeTimer > 0.0F) {
-            this.crossfadeTimer = Math.max(0.0F, this.crossfadeTimer - dt);
-            if (this.crossfadeTimer == 0.0F) {
-                this.fadeFromImg = null;
-            }
-        }
-
-        // 1. 待机呼吸（脚底锚定，柔和体积守恒缩放 + 极轻微摆动）
-        float breath = MathUtils.sin(this.idleTimer * 2.25F);
-        float sway = MathUtils.sin(this.idleTimer * 1.45F);
-        float scaleX = 1.0F - 0.006F * breath;
-        float scaleY = 1.0F + 0.018F * breath;
-        float offsetX = 0.0F;
-        float offsetY = 0.0F;
-        float rotation = 0.65F * sway;
-
-        // 2. 攻击前冲回弹
-        if (this.attackTimer > 0.0F) {
-            float progress = 1.0F - (this.attackTimer / ATTACK_ANIM_DUR);
-            float punch;
-            if (progress < 0.28F) {
-                punch = Interpolation.pow2Out.apply(progress / 0.28F);
-            } else {
-                punch = Interpolation.pow2In.apply(1.0F - (progress - 0.28F) / 0.72F);
-            }
-            float dir = this.flipHorizontal ? -1.0F : 1.0F;
-            offsetX += dir * 38.0F * Settings.scale * punch;
-            rotation -= dir * 6.0F * punch;
-            scaleX += 0.035F * punch;
-            scaleY -= 0.02F * punch;
-        }
-
-        // 3. 技能/能力施法轻抬
-        if (this.castTimer > 0.0F) {
-            float progress = 1.0F - (this.castTimer / CAST_ANIM_DUR);
-            float lift = MathUtils.sin(progress * MathUtils.PI);
-            offsetY += 12.0F * Settings.scale * lift;
-            scaleX += 0.025F * lift;
-            scaleY += 0.025F * lift;
-        }
-
-        // 4. 受击后仰震退 + 轻微泛红
-        float hitFlash = 0.0F;
-        if (this.hitTimer > 0.0F) {
-            float progress = 1.0F - (this.hitTimer / HIT_ANIM_DUR);
-            float recoil = MathUtils.sin(progress * MathUtils.PI);
-            float dir = this.flipHorizontal ? -1.0F : 1.0F;
-            offsetX -= dir * 22.0F * Settings.scale * recoil;
-            rotation += dir * 5.5F * recoil;
-            hitFlash = recoil;
-        }
-
-        // 计算最终叠加颜色（保留原版 tint 颜色与透明度）
-        Color baseTint = this.tint != null ? this.tint.color : Color.WHITE;
-        this.renderColor.set(baseTint);
-        if (hitFlash > 0.0F) {
-            this.renderColor.g = MathUtils.lerp(this.renderColor.g, 0.55F, hitFlash * 0.75F);
-            this.renderColor.b = MathUtils.lerp(this.renderColor.b, 0.55F, hitFlash * 0.75F);
-        }
-
-        if (this.fadeFromImg != null && this.crossfadeTimer > 0.0F) {
-            float fadeOutAlpha = this.crossfadeTimer / CROSSFADE_DUR;
-            float fadeInAlpha = 1.0F - fadeOutAlpha;
-
-            Color prevColor = new Color(this.renderColor);
-            prevColor.a *= fadeOutAlpha;
-            drawSpriteAnchored(sb, this.fadeFromImg, prevColor, offsetX, offsetY, scaleX, scaleY, rotation);
-
-            Color nextColor = new Color(this.renderColor);
-            nextColor.a *= fadeInAlpha;
-            drawSpriteAnchored(sb, this.img, nextColor, offsetX, offsetY, scaleX, scaleY, rotation);
-        } else {
-            drawSpriteAnchored(sb, this.img, this.renderColor, offsetX, offsetY, scaleX, scaleY, rotation);
-        }
-        sb.setColor(Color.WHITE);
-    }
-
-    private void drawSpriteAnchored(
-            SpriteBatch sb,
-            Texture tex,
-            Color color,
-            float offsetX,
-            float offsetY,
-            float scaleX,
-            float scaleY,
-            float rotation
-    ) {
-        float w = tex.getWidth() * Settings.scale;
-        float h = tex.getHeight() * Settings.scale;
-        float x = this.drawX - w / 2.0F + this.animX + offsetX;
-        float y = this.drawY + this.animY + offsetY;
-        sb.setColor(color);
-        sb.draw(
-                tex,
-                x, y,
-                w / 2.0F, 0.0F,
-                w, h,
-                scaleX, scaleY,
-                rotation,
-                0, 0,
-                tex.getWidth(), tex.getHeight(),
-                this.flipHorizontal, this.flipVertical
-        );
     }
 
     @Override

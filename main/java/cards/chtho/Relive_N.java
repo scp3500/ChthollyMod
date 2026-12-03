@@ -26,7 +26,7 @@ public class Relive_N extends AbstractChthollyCard {
         if (p.getPower("Chtholly:Lose_Memory") != null) {
             p.increaseMaxHp(p.getPower("Chtholly:Lose_Memory").amount / 2, false);
             this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:Lose_Memory"));
-            p.img = ImageMaster.loadImage(chtholly.SELES_STAND);
+            if (p instanceof chtholly) { ((chtholly) p).setHairStage(chtholly.SKIN_BLUE); }
         }
         if (p.getPower("Chtholly:EndTurnDeathPower_New") != null) {
             this.addToTop(new RemoveSpecificPowerAction(p, p, "Chtholly:EndTurnDeathPower_New"));

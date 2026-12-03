@@ -1,0 +1,76 @@
+
+chtholly.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 4, 4
+  size: 136, 207
+  orig: 136, 207
+  offset: 0, 0
+  index: -1
+head_blue
+  rotate: false
+  xy: 144, 4
+  size: 124, 121
+  orig: 124, 121
+  offset: 0, 0
+  index: -1
+head_mid
+  rotate: false
+  xy: 272, 4
+  size: 124, 121
+  orig: 124, 121
+  offset: 0, 0
+  index: -1
+head_red
+  rotate: false
+  xy: 4, 215
+  size: 124, 121
+  orig: 124, 121
+  offset: 0, 0
+  index: -1
+hair_L_blue
+  rotate: false
+  xy: 132, 215
+  size: 50, 107
+  orig: 50, 107
+  offset: 0, 0
+  index: -1
+hair_L_mid
+  rotate: false
+  xy: 186, 215
+  size: 50, 107
+  orig: 50, 107
+  offset: 0, 0
+  index: -1
+hair_L_red
+  rotate: false
+  xy: 240, 215
+  size: 50, 107
+  orig: 50, 107
+  offset: 0, 0
+  index: -1
+hair_R_blue
+  rotate: false
+  xy: 294, 215
+  size: 39, 100
+  orig: 39, 100
+  offset: 0, 0
+  index: -1
+hair_R_mid
+  rotate: false
+  xy: 337, 215
+  size: 39, 100
+  orig: 39, 100
+  offset: 0, 0
+  index: -1
+hair_R_red
+  rotate: false
+  xy: 380, 215
+  size: 39, 100
+  orig: 39, 100
+  offset: 0, 0
+  index: -1
