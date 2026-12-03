@@ -29,6 +29,7 @@ import com.megacrit.cardcrawl.screens.CharSelectInfo;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import patches_cht.AbstractCardEnum;
 import patches_cht.ThmodClassEnum;
+import vfx.CardVfxHelper;
 import vfx.MemoryTransformParticle;
 
 import java.util.ArrayList;
@@ -230,6 +231,7 @@ public class chtholly extends CustomPlayer {
             } else if (c.type == AbstractCard.CardType.SKILL || c.type == AbstractCard.CardType.POWER) {
                 playOneShotAnimation("skill");
             }
+            CardVfxHelper.triggerForCard(c, this, monster);
         }
     }
 
